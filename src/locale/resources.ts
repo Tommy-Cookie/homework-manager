@@ -1,16 +1,19 @@
 interface Entry {
     window: { title: string };
-    toolbar: { new: string; search: string };
+    toolbar: { new: string; search: string; placeholder: string };
+    card: { edit: string; trash: string; items: string };
 }
 
 export const resources = {
     en: {
         window: { title: "Homework" },
-        toolbar: { new: "New", search: "Search" }
+        toolbar: { new: "New", search: "Search", placeholder: "Search..." },
+        card: { edit: "Edit", trash: "Delete", items: "{c} items(s)" }
     },
     zh: {
         window: { title: "作业" },
-        toolbar: { new: "新建", search: "搜索" }
+        toolbar: { new: "新建", search: "搜索", placeholder: "搜索..." },
+        card: { edit: "编辑", trash: "删除", items: "{c} 项" }
     }
 } as const satisfies Record<string, Entry>;
 

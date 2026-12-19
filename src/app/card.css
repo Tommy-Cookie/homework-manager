@@ -1,0 +1,27 @@
+.card {
+    border: 1px solid #999;
+    border-radius: 8px;
+    margin: 4px;
+    transition: all 0.2s;
+    box-shadow: 0 0 0 0 #999;
+    user-select: none;
+    padding: 4px 8px 4px 8px;
+}
+
+.card:hover {
+    box-shadow: 0 0 0 1px #999;
+}
+
+.card:active:not(:has(.my-button:active)) {
+    background: #f0f0f0;
+}
+
+.card-title {
+    margin: 4px;
+}
+
+.card-items {
+    color: #999;
+    margin: 4px;
+    font-size: 13px;
+}

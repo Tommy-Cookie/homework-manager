@@ -8,6 +8,7 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    user-select: none;
 }
 
 .my-button:hover {
@@ -68,6 +69,10 @@
     transition: all 0.2s;
     outline: none;
     box-shadow: 0 0 0 0 #999;
+}
+
+.my-input::placeholder {
+    color: #999;
 }
 
 .my-input:hover {

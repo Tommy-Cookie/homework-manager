@@ -45,9 +45,20 @@ function lookup(obj: unknown, path: string) {
 
 export function useT() {
     const { locale } = useContext(LocaleContext);
-    return (key: Key): string => lookup(resources[locale], key);
+    return (key: Key, params?: FormatParams): string =>
+        format(lookup(resources[locale], key), params);
 }
 
 export function useLocale() {
     return useContext(LocaleContext);
+}
+
+type FormatParams = Record<string, string | number>;
+
+function format(template: string, params?: FormatParams) {
+    if (params === undefined) return template;
+    return template.replace(/\{(\w+)\}/g, (_, key: string) => {
+        const value = params[key];
+        return value !== undefined ? `${value}` : `{${key}}`;
+    });
 }

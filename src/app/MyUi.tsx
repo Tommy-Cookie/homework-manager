@@ -36,6 +36,16 @@ export function ColoredSvg({ svg: Icon, className, ...rest }: SvgProp) {
     return <Icon className={merged} {...rest} />;
 }
 
-export function SingleInputExtend() {
-    return <input className="my-input extend"></input>;
+interface SingleInputProp {
+    placeholder?: string;
+}
+
+export function SingleInputExtend({ placeholder }: SingleInputProp) {
+    return (
+        <input className="my-input extend" placeholder={placeholder}></input>
+    );
+}
+
+export function PaddingExtend() {
+    return <div className="extend"></div>;
 }

@@ -23,7 +23,7 @@ import App from "./app/App";
 const root = createRoot(document.querySelector("#root")!);
 root.render(
     <StrictMode>
-        <LocaleProvider>
+        <LocaleProvider lang="zh">
             <App />
         </LocaleProvider>
     </StrictMode>
