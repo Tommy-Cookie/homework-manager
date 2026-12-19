@@ -86,3 +86,8 @@
 .flex-container {
     display: flex;
 }
+
+.color-svg {
+    fill: currentColor;
+    stroke: currentColor;
+}

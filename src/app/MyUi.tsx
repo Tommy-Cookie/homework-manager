@@ -1,28 +1,39 @@
+import { ComponentType, ReactNode, SVGProps } from "react";
+
 interface ButtonProp {
-    iconText: string;
-    labelText: string;
+    children?: ReactNode;
+    label: string;
 }
 
-export function Button({ iconText, labelText }: ButtonProp) {
+export function Button({ children, label }: ButtonProp) {
     return (
         <button className="my-button">
-            <span className="icon-label">{iconText}</span>
+            {children}
             <span className="label-wrapper">
-                <span className="wrap-label">{labelText}</span>
+                <span className="wrap-label">{label}</span>
             </span>
         </button>
     );
 }
 
-export function BlueButton({ iconText, labelText }: ButtonProp) {
+export function BlueButton({ children, label }: ButtonProp) {
     return (
         <button className="my-button my-blue-button">
-            <span className="icon-label">{iconText}</span>
+            {children}
             <span className="label-wrapper">
-                <span className="wrap-label">{labelText}</span>
+                <span className="wrap-label">{label}</span>
             </span>
         </button>
     );
+}
+
+interface SvgProp extends SVGProps<SVGSVGElement> {
+    svg: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export function ColoredSvg({ svg: Icon, className, ...rest }: SvgProp) {
+    const merged = ["color-svg", className].filter(Boolean).join(" ");
+    return <Icon className={merged} {...rest} />;
 }
 
 export function SingleInputExtend() {
