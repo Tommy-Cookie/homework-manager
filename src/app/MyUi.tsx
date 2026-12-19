@@ -1,13 +1,14 @@
 import { ComponentType, ReactNode, SVGProps } from "react";
 
-interface ButtonProp {
+interface ButtonProps {
     children?: ReactNode;
     label: string;
+    onClick?: () => void;
 }
 
-export function Button({ children, label }: ButtonProp) {
+export function Button({ children, label, onClick }: ButtonProps) {
     return (
-        <button className="my-button">
+        <button className="my-button" onClick={onClick}>
             {children}
             <span className="label-wrapper">
                 <span className="wrap-label">{label}</span>
@@ -16,9 +17,9 @@ export function Button({ children, label }: ButtonProp) {
     );
 }
 
-export function BlueButton({ children, label }: ButtonProp) {
+export function BlueButton({ children, label, onClick }: ButtonProps) {
     return (
-        <button className="my-button my-blue-button">
+        <button className="my-button my-blue-button" onClick={onClick}>
             {children}
             <span className="label-wrapper">
                 <span className="wrap-label">{label}</span>
@@ -27,23 +28,13 @@ export function BlueButton({ children, label }: ButtonProp) {
     );
 }
 
-interface SvgProp extends SVGProps<SVGSVGElement> {
+interface SvgProps extends SVGProps<SVGSVGElement> {
     svg: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
-export function ColoredSvg({ svg: Icon, className, ...rest }: SvgProp) {
+export function ColoredSvg({ svg: Icon, className, ...rest }: SvgProps) {
     const merged = ["color-svg", className].filter(Boolean).join(" ");
     return <Icon className={merged} {...rest} />;
-}
-
-interface SingleInputProp {
-    placeholder?: string;
-}
-
-export function SingleInputExtend({ placeholder }: SingleInputProp) {
-    return (
-        <input className="my-input extend" placeholder={placeholder}></input>
-    );
 }
 
 export function PaddingExtend() {

@@ -1,19 +1,37 @@
 interface Entry {
     window: { title: string };
     toolbar: { new: string; search: string; placeholder: string };
-    card: { edit: string; trash: string; items: string };
+    card: {
+        edit: string;
+        trash: string;
+        items: string;
+        loading: string;
+        noRecord: string;
+    };
 }
 
 export const resources = {
     en: {
         window: { title: "Homework" },
         toolbar: { new: "New", search: "Search", placeholder: "Search..." },
-        card: { edit: "Edit", trash: "Delete", items: "{c} items(s)" }
+        card: {
+            edit: "Edit",
+            trash: "Delete",
+            items: "{c} items(s)",
+            loading: "...",
+            noRecord: "No homeworks yet"
+        }
     },
     zh: {
         window: { title: "作业" },
         toolbar: { new: "新建", search: "搜索", placeholder: "搜索..." },
-        card: { edit: "编辑", trash: "删除", items: "{c} 项" }
+        card: {
+            edit: "编辑",
+            trash: "删除",
+            items: "{c} 项",
+            loading: "...",
+            noRecord: "没有作业"
+        }
     }
 } as const satisfies Record<string, Entry>;
 

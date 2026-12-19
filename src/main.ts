@@ -1,6 +1,7 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
+import { DataEntry, listEntries, readData, writeData } from "./shared/data";
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -16,8 +17,8 @@ const createWindow = () => {
             preload: path.join(__dirname, "preload.cjs"),
             nodeIntegration: false,
             contextIsolation: true,
-            sandbox: true,
-        },
+            sandbox: true
+        }
     });
 
     // and load the index.html of the app.
@@ -42,8 +43,8 @@ async function installReactDevTools() {
 
     await installExtension(REACT_DEVELOPER_TOOLS, {
         loadExtensionOptions: {
-            allowFileAccess: true,
-        },
+            allowFileAccess: true
+        }
     });
 }
 
@@ -74,3 +75,11 @@ app.on("window-all-closed", () => {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and import them here.
+
+ipcMain.handle("data:list", () => listEntries());
+ipcMain.handle("data:read", (_, serial: string) => readData(serial));
+ipcMain.handle(
+    "data:write",
+    (_, date: string, serial: string, ctx: DataEntry) =>
+        writeData(date, serial, ctx)
+);
