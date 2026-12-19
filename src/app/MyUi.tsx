@@ -28,15 +28,6 @@ export function BlueButton({ children, label, onClick }: ButtonProps) {
     );
 }
 
-interface SvgProps extends SVGProps<SVGSVGElement> {
-    svg: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
-export function ColoredSvg({ svg: Icon, className, ...rest }: SvgProps) {
-    const merged = ["color-svg", className].filter(Boolean).join(" ");
-    return <Icon className={merged} {...rest} />;
-}
-
 export function PaddingExtend() {
     return <div className="extend"></div>;
 }

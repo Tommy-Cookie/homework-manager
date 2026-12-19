@@ -1,5 +1,5 @@
 import "./card.css";
-import { Button, ColoredSvg, PaddingExtend } from "./MyUi";
+import { Button, PaddingExtend } from "./MyUi";
 import EditIcon from "../icons/edit.svg?react";
 import TrashIcon from "../icons/trash.svg?react";
 import { useT } from "../locale/context";
@@ -62,10 +62,10 @@ function Card({ date, numItems }: CardProps) {
                 <h3 className="card-title">{date}</h3>
                 <PaddingExtend />
                 <Button label={t("card.edit")}>
-                    <ColoredSvg svg={EditIcon} />
+                    <EditIcon />
                 </Button>
                 <Button label={t("card.trash")}>
-                    <ColoredSvg svg={TrashIcon} />
+                    <TrashIcon />
                 </Button>
             </div>
             <p className="card-items">{t("card.items", { c: numItems })}</p>

@@ -1,9 +1,10 @@
-import { BlueButton, Button, ColoredSvg, PaddingExtend } from "./MyUi";
+import { BlueButton, Button, PaddingExtend } from "./MyUi";
 import { useT } from "../locale/context";
 import Cards from "./Cards";
 
 import NewIcon from "../icons/new.svg?react";
 import SearchIcon from "../icons/search.svg?react";
+import SettingsIcon from "../icons/gear.svg?react";
 import { useState } from "react";
 
 export default function App() {
@@ -41,10 +42,13 @@ function ToolBar({ onSearch }: ToolBarProps) {
                     if (e.key === "Enter") submit();
                 }}></input>
             <Button label={t("toolbar.search")} onClick={submit}>
-                <ColoredSvg svg={SearchIcon} />
+                <SearchIcon />
+            </Button>
+            <Button label={t("toolbar.settings")}>
+                <SettingsIcon />
             </Button>
             <BlueButton label={t("toolbar.new")}>
-                <ColoredSvg svg={NewIcon} />
+                <NewIcon />
             </BlueButton>
         </div>
     );

@@ -1,6 +1,11 @@
 interface Entry {
     window: { title: string };
-    toolbar: { new: string; search: string; placeholder: string };
+    toolbar: {
+        new: string;
+        search: string;
+        placeholder: string;
+        settings: string;
+    };
     card: {
         edit: string;
         trash: string;
@@ -13,7 +18,12 @@ interface Entry {
 export const resources = {
     en: {
         window: { title: "Homework" },
-        toolbar: { new: "New", search: "Search", placeholder: "Search..." },
+        toolbar: {
+            new: "New",
+            search: "Search",
+            placeholder: "Search...",
+            settings: "Settings"
+        },
         card: {
             edit: "Edit",
             trash: "Delete",
@@ -24,7 +34,12 @@ export const resources = {
     },
     zh: {
         window: { title: "作业" },
-        toolbar: { new: "新建", search: "搜索", placeholder: "搜索..." },
+        toolbar: {
+            new: "新建",
+            search: "搜索",
+            placeholder: "搜索...",
+            settings: "设置"
+        },
         card: {
             edit: "编辑",
             trash: "删除",
