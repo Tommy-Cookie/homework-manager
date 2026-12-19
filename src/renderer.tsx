@@ -15,6 +15,7 @@
 import "./index.css";
 import "./myui.css";
 
+import { LocaleProvider } from "./locale/context";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./app/App";
@@ -22,6 +23,8 @@ import App from "./app/App";
 const root = createRoot(document.querySelector("#root")!);
 root.render(
     <StrictMode>
-        <App />
+        <LocaleProvider>
+            <App />
+        </LocaleProvider>
     </StrictMode>
 );

@@ -1,0 +1,27 @@
+interface Entry {
+    window: { title: string };
+    toolbar: { new: string; search: string };
+}
+
+export const resources = {
+    en: {
+        window: { title: "Homework" },
+        toolbar: { new: "New", search: "Search" }
+    },
+    zh: {
+        window: { title: "作业" },
+        toolbar: { new: "新建", search: "搜索" }
+    }
+} as const satisfies Record<string, Entry>;
+
+export type Locale = keyof typeof resources;
+
+type Path<T, Prefix extends string = ""> = T extends object
+    ? {
+          [K in keyof T & string]: T[K] extends object
+              ? Path<T[K], `${Prefix}${K}.`>
+              : `${Prefix}${K}`;
+      }[keyof T & string]
+    : never;
+
+export type Key = Path<Entry>;
