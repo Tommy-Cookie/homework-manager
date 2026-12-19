@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain } from "electron";
+import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 import { DataEntry, listEntries, readData, writeData } from "./shared/data";
@@ -48,11 +48,63 @@ async function installReactDevTools() {
     });
 }
 
+export type WindowIds = "main" | "settings" | "new" | "edit";
+
+const windows = new Map<string, BrowserWindow>();
+
+function openWindow(
+    key: WindowIds,
+    params?: Record<string, string>,
+    options: { width?: number; height?: number } = {}
+) {
+    const id = params ? `${key}:${JSON.stringify(params)}` : key;
+
+    const exsiting = windows.get(id);
+    if (exsiting && !exsiting.isDestroyed()) {
+        exsiting.focus();
+        return;
+    }
+
+    const win = new BrowserWindow({
+        width: options.width ?? 800,
+        height: options.height ?? 600,
+        webPreferences: {
+            preload: path.join(__dirname, "preload.cjs"),
+            nodeIntegration: false,
+            contextIsolation: true,
+            sandbox: true
+        }
+    });
+
+    windows.set(id, win);
+    win.on("closed", () => windows.delete(id));
+
+    const query: Record<string, string> = { win: key };
+    for (const [k, v] of Object.entries(params ?? {})) {
+        query[k] = `${v}`;
+    }
+
+    if (MAIN_WINDOW_VITE_DEV_SERVER_URL) {
+        const url = new URL(MAIN_WINDOW_VITE_DEV_SERVER_URL);
+        for (const [k, v] of Object.entries(query)) url.searchParams.set(k, v);
+        win.loadURL(url.toString());
+    } else {
+        win.loadFile(
+            path.join(
+                __dirname,
+                `../renderer/${MAIN_WINDOW_VITE_NAME}/index.html`
+            ),
+            { query }
+        );
+    }
+}
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(async () => {
     await installReactDevTools();
+    // Menu.setApplicationMenu(null);
     createWindow();
 
     // On OS X it's common to re-create a window in the app when the
@@ -82,4 +134,9 @@ ipcMain.handle(
     "data:write",
     (_, date: string, serial: string, ctx: DataEntry) =>
         writeData(date, serial, ctx)
+);
+ipcMain.handle(
+    "window:open",
+    (_: any, id: WindowIds, params?: Record<string, string>) =>
+        openWindow(id, params)
 );

@@ -16,7 +16,6 @@ export interface CardEntry {
 export interface DataEntry {
     date: string;
     serial: string;
-    test: string;
 }
 
 interface SerialFile {
@@ -67,7 +66,7 @@ export async function writeData(
 ): Promise<number> {
     await writeFile(join(dataDir, `${serial}.json`), JSON.stringify(ctx));
 
-    let serialFile = await readSerialFile();
+    const serialFile = await readSerialFile();
     if (!serialFile) return -1;
 
     serialFile[date] = { serial, numItems: 3 };

@@ -2,6 +2,7 @@
 declare module "*.css";
 
 import type { CardEntry, DataEntry } from "./shared/data";
+import type { WindowIds } from "./main";
 
 declare global {
     interface Window {
@@ -13,6 +14,10 @@ declare global {
                 serial: string,
                 ctx: DataEntry
             ) => Promise<number>;
+            openWindow: (
+                id: WindowIds,
+                params?: Record<string, string>
+            ) => void;
         };
     }
 }

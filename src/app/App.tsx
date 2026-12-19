@@ -5,7 +5,7 @@ import Cards from "./Cards";
 import NewIcon from "../icons/new.svg?react";
 import SearchIcon from "../icons/search.svg?react";
 import SettingsIcon from "../icons/gear.svg?react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function App() {
     const [query, setQuery] = useState("");
@@ -44,10 +44,14 @@ function ToolBar({ onSearch }: ToolBarProps) {
             <Button label={t("toolbar.search")} onClick={submit}>
                 <SearchIcon />
             </Button>
-            <Button label={t("toolbar.settings")}>
+            <Button
+                label={t("toolbar.settings")}
+                onClick={() => window.api.openWindow("settings")}>
                 <SettingsIcon />
             </Button>
-            <BlueButton label={t("toolbar.new")}>
+            <BlueButton
+                label={t("toolbar.new")}
+                onClick={() => window.api.openWindow("new")}>
                 <NewIcon />
             </BlueButton>
         </div>

@@ -43,7 +43,12 @@ export default function Cards({ query }: CardsProps) {
     return (
         <>
             {filtered.map((e) => (
-                <Card key={e.serial} date={e.date} numItems={e.numItems} />
+                <Card
+                    key={e.serial}
+                    date={e.date}
+                    numItems={e.numItems}
+                    serial={e.serial}
+                />
             ))}
         </>
     );
@@ -52,16 +57,19 @@ export default function Cards({ query }: CardsProps) {
 interface CardProps {
     date: string;
     numItems: number;
+    serial: string;
 }
 
-function Card({ date, numItems }: CardProps) {
+function Card({ date, numItems, serial }: CardProps) {
     const t = useT();
     return (
         <div className="card">
             <div className="flex-container">
                 <h3 className="card-title">{date}</h3>
                 <PaddingExtend />
-                <Button label={t("card.edit")}>
+                <Button
+                    label={t("card.edit")}
+                    onClick={() => window.api.openWindow("edit", { serial })}>
                     <EditIcon />
                 </Button>
                 <Button label={t("card.trash")}>
