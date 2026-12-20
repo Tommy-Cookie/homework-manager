@@ -1,7 +1,13 @@
 import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
-import { DataEntry, listEntries, readData, writeData } from "./shared/data";
+import {
+    DataEntry,
+    ensureDataDir,
+    listEntries,
+    readData,
+    writeData
+} from "./shared/data";
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -34,7 +40,7 @@ const createWindow = () => {
     }
 
     // Open the DevTools.
-    mainWindow.webContents.openDevTools();
+    if (!app.isPackaged) mainWindow.webContents.openDevTools();
 };
 
 async function installReactDevTools() {
@@ -103,8 +109,10 @@ function openWindow(
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(async () => {
-    await installReactDevTools();
-    // Menu.setApplicationMenu(null);
+    if (!app.isPackaged) await installReactDevTools();
+    if (app.isPackaged) Menu.setApplicationMenu(null);
+
+    await ensureDataDir();
     createWindow();
 
     // On OS X it's common to re-create a window in the app when the

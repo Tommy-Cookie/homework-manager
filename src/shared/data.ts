@@ -1,6 +1,8 @@
 import { app, BrowserWindow } from "electron";
+import constants from "node:constants";
+import { access, mkdir } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
 
 interface SerialEntry {
     serial: string;
@@ -33,7 +35,11 @@ interface SerialFile {
 
 type SerialEntries = Record<string, SerialEntry>;
 
-export const dataDir = join(app.getAppPath(), "data");
+export const dataDir = app.isPackaged
+    ? join(app.getPath("userData"), "data")
+    : join(app.getAppPath(), "data");
+export const serialFilePath = join(dataDir, "serial.json");
+
 export const serialFileVersion = 1;
 export const dataFileVersion = 1;
 
@@ -46,15 +52,15 @@ async function readJson<T>(path: string): Promise<T | null> {
 }
 
 async function readSerialFile(): Promise<SerialEntries | null> {
-    const file = await readJson<SerialFile>(join(dataDir, "serial.json"));
-    if (!file) return null;
+    const file = await readJson<SerialFile>(serialFilePath);
+    if (file === null) return null;
     if (file.version !== serialFileVersion) return null;
     return file.entries;
 }
 
 export async function listEntries(): Promise<CardEntry[] | null> {
     const serial = await readSerialFile();
-    if (!serial) return null;
+    if (serial === null) return null;
 
     return Object.entries(serial)
         .map(([date, { serial, numItems }]) => ({
@@ -97,11 +103,27 @@ export async function writeData(data: DataEntry): Promise<number> {
 
     serialFile[data.date] = { serial: data.serial, numItems: data.numItems };
     await writeFile(
-        join(dataDir, "serial.json"),
+        serialFilePath,
         JSON.stringify({ version: serialFileVersion, entries: serialFile })
     );
 
     broadcast(data.serial);
+    return 0;
+}
+
+export async function ensureDataDir(): Promise<number> {
+    await mkdir(dataDir, { recursive: true }, () => {
+        return 1;
+    });
+
+    await access(serialFilePath, constants.F_OK, async () => {
+        const emptyFile: SerialFile = {
+            version: serialFileVersion,
+            entries: {}
+        };
+        await writeFile(serialFilePath, JSON.stringify(emptyFile));
+    });
+
     return 0;
 }
 
