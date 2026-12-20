@@ -63,16 +63,23 @@ interface CardProps {
 function Card({ date, numItems, serial }: CardProps) {
     const t = useT();
     return (
-        <div className="card">
+        <div
+            className="card"
+            onClick={() => window.api.openWindow("open", { serial })}>
             <div className="flex-container">
                 <h3 className="card-title">{date}</h3>
                 <PaddingExtend />
                 <Button
                     label={t("card.edit")}
-                    onClick={() => window.api.openWindow("edit", { serial })}>
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        window.api.openWindow("edit", { serial });
+                    }}>
                     <EditIcon />
                 </Button>
-                <Button label={t("card.trash")}>
+                <Button
+                    label={t("card.trash")}
+                    onClick={(e) => e.stopPropagation()}>
                     <TrashIcon />
                 </Button>
             </div>

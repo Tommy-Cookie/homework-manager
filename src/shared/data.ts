@@ -1,4 +1,4 @@
-import { app } from "electron";
+import { app, BrowserWindow } from "electron";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -16,6 +16,14 @@ export interface CardEntry {
 export interface DataEntry {
     date: string;
     serial: string;
+    numItems: number;
+    content: Record<string, string[]>;
+}
+
+interface DataFile {
+    version: number;
+    date: string;
+    entries: Record<string, string[]>;
 }
 
 interface SerialFile {
@@ -26,6 +34,8 @@ interface SerialFile {
 type SerialEntries = Record<string, SerialEntry>;
 
 export const dataDir = join(app.getAppPath(), "data");
+export const serialFileVersion = 1;
+export const dataFileVersion = 1;
 
 async function readJson<T>(path: string): Promise<T | null> {
     try {
@@ -38,7 +48,7 @@ async function readJson<T>(path: string): Promise<T | null> {
 async function readSerialFile(): Promise<SerialEntries | null> {
     const file = await readJson<SerialFile>(join(dataDir, "serial.json"));
     if (!file) return null;
-    if (file.version !== 1) return null;
+    if (file.version !== serialFileVersion) return null;
     return file.entries;
 }
 
@@ -56,28 +66,47 @@ export async function listEntries(): Promise<CardEntry[] | null> {
 }
 
 export async function readData(serial: string): Promise<DataEntry | null> {
-    return readJson<DataEntry>(join(dataDir, `${serial}.json`));
+    const raw = await readJson<DataFile>(join(dataDir, `${serial}.json`));
+    if (!raw) return null;
+    if (raw.version !== dataFileVersion) return null;
+
+    let count = 0;
+    for (const v of Object.values(raw.entries)) count += v.length;
+
+    const result: DataEntry = {
+        date: raw.date,
+        serial: serial,
+        numItems: count,
+        content: raw.entries
+    };
+    return result;
 }
 
-export async function writeData(
-    date: string,
-    serial: string,
-    ctx: DataEntry
-): Promise<number> {
-    await writeFile(join(dataDir, `${serial}.json`), JSON.stringify(ctx));
+export async function writeData(data: DataEntry): Promise<number> {
+    await writeFile(
+        join(dataDir, `${data.serial}.json`),
+        JSON.stringify({
+            version: dataFileVersion,
+            date: data.date,
+            entries: data.content
+        })
+    );
 
     const serialFile = await readSerialFile();
     if (!serialFile) return -1;
 
-    serialFile[date] = { serial, numItems: 3 };
-    try {
-        await writeFile(
-            join(dataDir, "serial.json"),
-            JSON.stringify(serialFile)
-        );
-    } catch {
-        return -1;
-    }
+    serialFile[data.date] = { serial: data.serial, numItems: data.numItems };
+    await writeFile(
+        join(dataDir, "serial.json"),
+        JSON.stringify({ version: serialFileVersion, entries: serialFile })
+    );
 
+    broadcast(data.serial);
     return 0;
+}
+
+function broadcast(serial: string) {
+    for (const win of BrowserWindow.getAllWindows()) {
+        if (!win.isDestroyed()) win.webContents.send("data:changed", serial);
+    }
 }

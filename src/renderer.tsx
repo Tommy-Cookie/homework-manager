@@ -19,7 +19,9 @@ import { LocaleProvider } from "./locale/context";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { WindowIds } from "./main";
+
 import App from "./app/App";
+import Open from "./open/Open";
 
 const params = new URLSearchParams(window.location.search);
 const windowId: WindowIds = (params.get("win") as WindowIds) ?? "main";
@@ -28,9 +30,9 @@ function Root() {
     switch (windowId) {
         case "main":
             return <App />;
-        case "edit":
-            const serial = params.get("serial");
-            return <div>{serial}</div>;
+        case "open":
+            const serial = params.get("serial") || "";
+            return <Open serial={serial} />;
         default:
             return <></>;
     }
@@ -39,7 +41,7 @@ function Root() {
 const root = createRoot(document.querySelector("#root")!);
 root.render(
     <StrictMode>
-        <LocaleProvider lang="zh">
+        <LocaleProvider lang="en">
             <Root />
         </LocaleProvider>
     </StrictMode>

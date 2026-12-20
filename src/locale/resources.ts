@@ -13,6 +13,7 @@ interface Entry {
         loading: string;
         noRecord: string;
     };
+    open: { loading: string; error: string };
 }
 
 export const resources = {
@@ -28,9 +29,10 @@ export const resources = {
             edit: "Edit",
             trash: "Delete",
             items: "{c} items(s)",
-            loading: "...",
+            loading: ". . .",
             noRecord: "No homeworks yet"
-        }
+        },
+        open: { loading: ". . .", error: "Oops! Something went wrong" }
     },
     zh: {
         window: { title: "作业" },
@@ -44,9 +46,10 @@ export const resources = {
             edit: "编辑",
             trash: "删除",
             items: "{c} 项",
-            loading: "...",
+            loading: ". . .",
             noRecord: "没有作业"
-        }
+        },
+        open: { loading: ". . .", error: "#" }
     }
 } as const satisfies Record<string, Entry>;
 

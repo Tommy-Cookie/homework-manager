@@ -48,7 +48,7 @@ async function installReactDevTools() {
     });
 }
 
-export type WindowIds = "main" | "settings" | "new" | "edit";
+export type WindowIds = "main" | "settings" | "new" | "edit" | "open";
 
 const windows = new Map<string, BrowserWindow>();
 
@@ -130,11 +130,7 @@ app.on("window-all-closed", () => {
 
 ipcMain.handle("data:list", () => listEntries());
 ipcMain.handle("data:read", (_, serial: string) => readData(serial));
-ipcMain.handle(
-    "data:write",
-    (_, date: string, serial: string, ctx: DataEntry) =>
-        writeData(date, serial, ctx)
-);
+ipcMain.handle("data:write", (_, content: DataEntry) => writeData(content));
 ipcMain.handle(
     "window:open",
     (_: any, id: WindowIds, params?: Record<string, string>) =>

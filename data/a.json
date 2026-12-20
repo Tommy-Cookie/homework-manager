@@ -1,3 +1,8 @@
 {
-    "test": "I am that message!"
+    "version": 1,
+    "date": "2026-12-19",
+    "entries": {
+        "A": ["blabla", "miamia"],
+        "BB": ["hahaha", "sisisi"]
+    }
 }

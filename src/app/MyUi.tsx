@@ -1,9 +1,9 @@
-import { ComponentType, ReactNode, SVGProps } from "react";
+import { MouseEventHandler, ReactNode } from "react";
 
 interface ButtonProps {
     children?: ReactNode;
     label: string;
-    onClick?: () => void;
+    onClick?: MouseEventHandler<HTMLButtonElement>;
 }
 
 export function Button({ children, label, onClick }: ButtonProps) {
@@ -30,4 +30,24 @@ export function BlueButton({ children, label, onClick }: ButtonProps) {
 
 export function PaddingExtend() {
     return <div className="extend"></div>;
+}
+
+interface ContentProps {
+    children: ReactNode;
+}
+
+export function AppContent({ children }: ContentProps) {
+    return (
+        <div className="app">
+            <div className="content">{children}</div>
+        </div>
+    );
+}
+
+export function AppToolbar({ children }: ContentProps) {
+    return <div className="toolbar">{children}</div>;
+}
+
+export function FlexContainer({ children }: ContentProps) {
+    return <div className="flex-container">{children}</div>;
 }

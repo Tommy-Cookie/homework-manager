@@ -18,6 +18,7 @@ declare global {
                 id: WindowIds,
                 params?: Record<string, string>
             ) => void;
+            onDataChanged: (cb: (serial: string) => void) => () => void;
         };
     }
 }

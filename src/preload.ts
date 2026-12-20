@@ -8,8 +8,13 @@ import { WindowIds } from "./main";
 contextBridge.exposeInMainWorld("api", {
     listEntries: () => ipcRenderer.invoke("data:list"),
     readData: (serial: string) => ipcRenderer.invoke("data:read", serial),
-    writeData: (date: string, serial: string, ctx: DataEntry) =>
-        ipcRenderer.invoke("data:write", date, serial, ctx),
+    writeData: (content: DataEntry) =>
+        ipcRenderer.invoke("data:write", content),
     openWindow: (id: WindowIds, params?: Record<string, string>) =>
-        ipcRenderer.invoke("window:open", id, params)
+        ipcRenderer.invoke("window:open", id, params),
+    onDataChanged: (cb: (serial: string) => void) => {
+        const listener = (_: any, serial: string) => cb(serial);
+        ipcRenderer.on("data:changed", listener);
+        return () => ipcRenderer.removeListener("data:changed", listener);
+    }
 });
