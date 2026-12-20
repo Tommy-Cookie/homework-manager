@@ -12,6 +12,7 @@ interface Entry {
         items: string;
         loading: string;
         noRecord: string;
+        error: string;
     };
     open: { loading: string; error: string };
 }
@@ -30,7 +31,8 @@ export const resources = {
             trash: "Delete",
             items: "{c} items(s)",
             loading: ". . .",
-            noRecord: "No homeworks yet"
+            noRecord: "No homeworks yet",
+            error: "Oops! Something went wrong"
         },
         open: { loading: ". . .", error: "Oops! Something went wrong" }
     },
@@ -47,7 +49,8 @@ export const resources = {
             trash: "删除",
             items: "{c} 项",
             loading: ". . .",
-            noRecord: "没有作业"
+            noRecord: "没有作业",
+            error: "#"
         },
         open: { loading: ". . .", error: "#" }
     }

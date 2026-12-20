@@ -1,9 +1,9 @@
 import "./card.css";
-import { Button, PaddingExtend } from "./MyUi";
+import { Button, ErrorBox, PaddingExtend } from "./MyUi";
 import EditIcon from "../icons/edit.svg?react";
 import TrashIcon from "../icons/trash.svg?react";
 import { useT } from "../locale/context";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { CardEntry } from "../shared/data";
 
 interface CardsProps {
@@ -14,19 +14,26 @@ export default function Cards({ query }: CardsProps) {
     const t = useT();
     const [entries, setEntries] = useState<CardEntry[]>([]);
     const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+
+    const load = useCallback(async () => {
+        const list = await window.api.listEntries();
+        setError(false);
+        if (list === null) {
+            setError(true);
+            return;
+        }
+        setEntries(list);
+        setLoading(false);
+    }, []);
 
     useEffect(() => {
-        let cancelled = false;
-        window.api.listEntries().then((list) => {
-            if (!cancelled) {
-                if (list === null) return; // TODO: handle error
-                setEntries(list);
-                setLoading(false);
-            }
-            return () => {
-                cancelled = true;
-            };
-        });
+        load();
+    }, [load]);
+
+    useEffect(() => {
+        const unsubscribe = window.api.onDataChanged(load);
+        return unsubscribe;
     }, []);
 
     const filtered = useMemo(() => {
@@ -34,6 +41,13 @@ export default function Cards({ query }: CardsProps) {
         if (!q) return entries;
         return entries.filter((e) => e.date.toLocaleLowerCase().includes(q));
     }, [query, entries]);
+
+    if (error)
+        return (
+            <ErrorBox>
+                <span>{t("card.error")}</span>
+            </ErrorBox>
+        );
 
     if (loading) return <p className="loading">{t("card.loading")}</p>;
 

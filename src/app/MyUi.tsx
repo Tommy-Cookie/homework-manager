@@ -1,4 +1,10 @@
-import { MouseEventHandler, ReactNode } from "react";
+import {
+    DependencyList,
+    MouseEventHandler,
+    ReactNode,
+    useCallback
+} from "react";
+import ErrorIcon from "../icons/error.svg?react";
 
 interface ButtonProps {
     children?: ReactNode;
@@ -50,4 +56,17 @@ export function AppToolbar({ children }: ContentProps) {
 
 export function FlexContainer({ children }: ContentProps) {
     return <div className="flex-container">{children}</div>;
+}
+
+interface ErrorBoxProps {
+    children: ReactNode;
+}
+
+export function ErrorBox({ children }: ErrorBoxProps) {
+    return (
+        <div className="error">
+            <ErrorIcon className="error-icon" />
+            {children}
+        </div>
+    );
 }
