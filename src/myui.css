@@ -11,12 +11,12 @@
     user-select: none;
 }
 
-.my-button:hover {
-    background: #f0f0f0;
-}
+/* .my-button:hover { */
+/* background: #f0f0f0; */
+/* } */
 
 .my-button:active {
-    background: #ddd;
+    background: #eee;
 }
 
 .my-button .label-wrapper {
@@ -53,12 +53,12 @@
     border: none;
 }
 
-.my-blue-button:hover {
-    background: #38e;
-}
+/* .my-blue-button:hover { */
+/* background: #38e; */
+/* } */
 
 .my-blue-button:active {
-    background: #27d;
+    background: #38e;
 }
 
 .my-input {
@@ -93,7 +93,60 @@
     display: flex;
 }
 
-.color-svg {
-    fill: currentColor;
-    stroke: currentColor;
+.my-cate {
+    color: black;
+}
+
+.my-cate-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 8px 4px;
+    background: #fff;
+    border: none;
+    font: inherit;
+    text-align: left;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.my-cate-header:hover {
+    background: #f0f0f0;
+}
+
+.my-cate-header:active {
+    background: #ddd;
+}
+
+.my-cate-arrow {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: #999;
+    transition: all 0.2s;
+}
+
+.my-cate.is-open .my-cate-arrow {
+    transform: rotate(90deg);
+}
+
+.my-cate-title {
+    flex: 1;
+}
+
+.my-cate-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-left: 24px;
+    transition: all 0.2s;
+}
+
+.my-cate.is-open .my-cate-body {
+    grid-template-rows: 1fr;
+}
+
+.my-cate-body-inner {
+    overflow: hidden;
+    min-height: 0;
 }

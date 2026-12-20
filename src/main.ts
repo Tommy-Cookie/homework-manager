@@ -11,7 +11,7 @@ if (started) {
 const createWindow = () => {
     // Create the browser window.
     const mainWindow = new BrowserWindow({
-        width: 800,
+        width: 500,
         height: 600,
         webPreferences: {
             preload: path.join(__dirname, "preload.cjs"),
@@ -66,7 +66,7 @@ function openWindow(
     }
 
     const win = new BrowserWindow({
-        width: options.width ?? 800,
+        width: options.width ?? 500,
         height: options.height ?? 600,
         webPreferences: {
             preload: path.join(__dirname, "preload.cjs"),

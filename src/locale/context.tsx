@@ -43,7 +43,7 @@ function lookup(obj: unknown, path: string) {
     return path.split(".").reduce<any>((acc, k) => acc?.[k], obj) ?? path;
 }
 
-export function useT() {
+export default function useT() {
     const { locale } = useContext(LocaleContext);
     return (key: Key, params?: FormatParams): string =>
         format(lookup(resources[locale], key), params);

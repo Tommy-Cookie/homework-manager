@@ -14,7 +14,17 @@ interface Entry {
         noRecord: string;
         error: string;
     };
-    open: { loading: string; error: string };
+    open: {
+        loading: string;
+        error: string;
+        dateLoading: string;
+        item: string;
+        items: string;
+        edit: string;
+        zoomIn: string;
+        zoomOut: string;
+        zoomReset: string;
+    };
 }
 
 export const resources = {
@@ -34,7 +44,17 @@ export const resources = {
             noRecord: "No homeworks yet",
             error: "Oops! Something went wrong"
         },
-        open: { loading: ". . .", error: "Oops! Something went wrong" }
+        open: {
+            loading: ". . .",
+            error: "Oops! Something went wrong",
+            dateLoading: "Loading",
+            item: "{i}. {v}",
+            items: "{c} item(s)",
+            edit: "Edit",
+            zoomIn: "Zoom In",
+            zoomOut: "Zoom Out",
+            zoomReset: "Zoom Reset"
+        }
     },
     zh: {
         window: { title: "作业" },
@@ -52,7 +72,17 @@ export const resources = {
             noRecord: "没有作业",
             error: "#"
         },
-        open: { loading: ". . .", error: "#" }
+        open: {
+            loading: ". . .",
+            error: "#",
+            dateLoading: "#",
+            item: "{i}. {v}",
+            items: "{c} 项",
+            edit: "Edit",
+            zoomIn: "Zoom In",
+            zoomOut: "Zoom Out",
+            zoomReset: "Zoom Reset"
+        }
     }
 } as const satisfies Record<string, Entry>;
 

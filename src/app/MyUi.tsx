@@ -1,10 +1,6 @@
-import {
-    DependencyList,
-    MouseEventHandler,
-    ReactNode,
-    useCallback
-} from "react";
+import { MouseEventHandler, ReactNode, useState } from "react";
 import ErrorIcon from "../icons/error.svg?react";
+import ArrowIcon from "../icons/arrow.svg?react";
 
 interface ButtonProps {
     children?: ReactNode;
@@ -34,10 +30,6 @@ export function BlueButton({ children, label, onClick }: ButtonProps) {
     );
 }
 
-export function PaddingExtend() {
-    return <div className="extend"></div>;
-}
-
 interface ContentProps {
     children: ReactNode;
 }
@@ -54,10 +46,6 @@ export function AppToolbar({ children }: ContentProps) {
     return <div className="toolbar">{children}</div>;
 }
 
-export function FlexContainer({ children }: ContentProps) {
-    return <div className="flex-container">{children}</div>;
-}
-
 interface ErrorBoxProps {
     children: ReactNode;
 }
@@ -67,6 +55,33 @@ export function ErrorBox({ children }: ErrorBoxProps) {
         <div className="error">
             <ErrorIcon className="error-icon" />
             {children}
+        </div>
+    );
+}
+
+interface CategoryProps {
+    title: ReactNode;
+    children: ReactNode;
+    initialState?: boolean;
+}
+
+export function Category({ title, children, initialState }: CategoryProps) {
+    const [open, setOpen] = useState(initialState ?? false);
+
+    return (
+        <div className={`my-cate ${open ? "is-open" : ""}`}>
+            <button
+                className="my-cate-header"
+                onClick={() => {
+                    setOpen((v) => !v);
+                }}
+                aria-expanded={open}>
+                <ArrowIcon className="my-cate-arrow" />
+                <div className="my-cate-title">{title}</div>
+            </button>
+            <div className="my-cate-body">
+                <div className="my-cate-body-inner">{children}</div>
+            </div>
         </div>
     );
 }

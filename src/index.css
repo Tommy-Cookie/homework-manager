@@ -19,8 +19,11 @@
 .content {
     flex: 1;
     overflow-y: auto;
+    overflow-x: hidden;
     min-height: 0;
     scrollbar-gutter: stable;
+    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 
 html,
@@ -39,7 +42,7 @@ body {
 }
 
 .error {
-    background-color: #faa;
+    background-color: #fcc;
     border: solid 1px #f00;
     padding: 8px;
     padding-left: 12px;

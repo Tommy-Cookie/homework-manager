@@ -1,12 +1,5 @@
-import {
-    AppContent,
-    AppToolbar,
-    BlueButton,
-    Button,
-    FlexContainer,
-    PaddingExtend
-} from "./MyUi";
-import { useT } from "../locale/context";
+import { AppContent, AppToolbar, BlueButton, Button } from "./MyUi";
+import useT from "../locale/context";
 import Cards from "./Cards";
 
 import NewIcon from "../icons/new.svg?react";
@@ -37,8 +30,8 @@ function ToolBar({ onSearch }: ToolBarProps) {
     const submit = () => onSearch(input.trim());
 
     return (
-        <FlexContainer>
-            <PaddingExtend />
+        <div className="flex-container">
+            <div className="extend" />
             <input
                 className="my-input extend"
                 placeholder={t("toolbar.placeholder")}
@@ -59,6 +52,6 @@ function ToolBar({ onSearch }: ToolBarProps) {
                 onClick={() => window.api.openWindow("new")}>
                 <NewIcon />
             </BlueButton>
-        </FlexContainer>
+        </div>
     );
 }

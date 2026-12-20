@@ -1,8 +1,8 @@
 import "./card.css";
-import { Button, ErrorBox, PaddingExtend } from "./MyUi";
+import { Button, ErrorBox } from "./MyUi";
 import EditIcon from "../icons/edit.svg?react";
 import TrashIcon from "../icons/trash.svg?react";
-import { useT } from "../locale/context";
+import useT from "../locale/context";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CardEntry } from "../shared/data";
 
@@ -48,11 +48,10 @@ export default function Cards({ query }: CardsProps) {
                 <span>{t("card.error")}</span>
             </ErrorBox>
         );
-
-    if (loading) return <p className="loading">{t("card.loading")}</p>;
+    if (loading) return <p className="card-loading">{t("card.loading")}</p>;
 
     if (filtered.length === 0)
-        return <p className="loading">{t("card.noRecord")}</p>;
+        return <p className="card-loading">{t("card.noRecord")}</p>;
 
     return (
         <>
@@ -82,7 +81,7 @@ function Card({ date, numItems, serial }: CardProps) {
             onClick={() => window.api.openWindow("open", { serial })}>
             <div className="flex-container">
                 <h3 className="card-title">{date}</h3>
-                <PaddingExtend />
+                <div className="extend" />
                 <Button
                     label={t("card.edit")}
                     onClick={(e) => {
