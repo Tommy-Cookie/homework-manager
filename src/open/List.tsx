@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { DataEntry } from "../shared/data";
 import useT from "../locale/context";
-import { ErrorBox, Category } from "../app/MyUi";
+import { ErrorBox, Category } from "../MyUi";
 
 interface ListProps {
     serial: string;

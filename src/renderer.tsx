@@ -22,6 +22,7 @@ import { WindowIds } from "./main";
 
 import App from "./app/App";
 import Open from "./open/Open";
+import New from "./new/New";
 
 const params = new URLSearchParams(window.location.search);
 const windowId: WindowIds = (params.get("win") as WindowIds) ?? "main";
@@ -33,6 +34,8 @@ function Root() {
         case "open":
             const serial = params.get("serial") || "";
             return <Open serial={serial} />;
+        case "new":
+            return <New />;
         default:
             return <></>;
     }

@@ -2,7 +2,7 @@
 // See the Electron documentation for details on how to use preload scripts:
 // https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts
 import { contextBridge, ipcRenderer } from "electron";
-import { DataEntry } from "./shared/data";
+import { DataEntry, newSerial } from "./shared/data";
 import { WindowIds } from "./main";
 
 contextBridge.exposeInMainWorld("api", {
@@ -16,5 +16,6 @@ contextBridge.exposeInMainWorld("api", {
         const listener = (_: any, serial: string) => cb(serial);
         ipcRenderer.on("data:changed", listener);
         return () => ipcRenderer.removeListener("data:changed", listener);
-    }
+    },
+    newSerial: () => ipcRenderer.invoke("data:ns")
 });

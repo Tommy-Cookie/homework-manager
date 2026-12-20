@@ -19,6 +19,7 @@ declare global {
                 params?: Record<string, string>
             ) => void;
             onDataChanged: (cb: (serial: string) => void) => () => void;
+            newSerial: () => string;
         };
     }
 }

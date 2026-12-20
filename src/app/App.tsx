@@ -1,4 +1,4 @@
-import { AppContent, AppToolbar, BlueButton, Button } from "./MyUi";
+import { AppContent, AppToolbar, BlueButton, Button } from "../MyUi";
 import useT from "../locale/context";
 import Cards from "./Cards";
 

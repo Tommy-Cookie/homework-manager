@@ -1,5 +1,5 @@
 import "./card.css";
-import { Button, ErrorBox } from "./MyUi";
+import { Button, ErrorBox } from "../MyUi";
 import EditIcon from "../icons/edit.svg?react";
 import TrashIcon from "../icons/trash.svg?react";
 import useT from "../locale/context";

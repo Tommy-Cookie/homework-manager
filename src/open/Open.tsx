@@ -1,5 +1,5 @@
 import "./open.css";
-import { AppContent, AppToolbar, BlueButton, Button } from "../app/MyUi";
+import { AppContent, AppToolbar, BlueButton, Button } from "../MyUi";
 import List from "./List";
 import { useState } from "react";
 import useT from "../locale/context";

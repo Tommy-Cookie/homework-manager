@@ -25,6 +25,7 @@ interface Entry {
         zoomOut: string;
         zoomReset: string;
     };
+    new: { items: string; confirm: string };
 }
 
 export const resources = {
@@ -54,7 +55,8 @@ export const resources = {
             zoomIn: "Zoom In",
             zoomOut: "Zoom Out",
             zoomReset: "Zoom Reset"
-        }
+        },
+        new: { items: "{c} item(s)", confirm: "Confirm" }
     },
     zh: {
         window: { title: "作业" },
@@ -70,19 +72,20 @@ export const resources = {
             items: "{c} 项",
             loading: ". . .",
             noRecord: "没有作业",
-            error: "#"
+            error: "出错啦！"
         },
         open: {
             loading: ". . .",
-            error: "#",
-            dateLoading: "#",
+            error: "出错啦！",
+            dateLoading: "加载中",
             item: "{i}. {v}",
             items: "{c} 项",
-            edit: "Edit",
-            zoomIn: "Zoom In",
-            zoomOut: "Zoom Out",
-            zoomReset: "Zoom Reset"
-        }
+            edit: "编辑",
+            zoomIn: "放大",
+            zoomOut: "缩小",
+            zoomReset: "重置"
+        },
+        new: { items: "{c} 项", confirm: "确定" }
     }
 } as const satisfies Record<string, Entry>;
 

@@ -5,6 +5,7 @@ import {
     DataEntry,
     ensureDataDir,
     listEntries,
+    newSerial,
     readData,
     writeData
 } from "./shared/data";
@@ -139,6 +140,7 @@ app.on("window-all-closed", () => {
 ipcMain.handle("data:list", () => listEntries());
 ipcMain.handle("data:read", (_, serial: string) => readData(serial));
 ipcMain.handle("data:write", (_, content: DataEntry) => writeData(content));
+ipcMain.handle("data:ns", (_) => newSerial());
 ipcMain.handle(
     "window:open",
     (_: any, id: WindowIds, params?: Record<string, string>) =>

@@ -1,5 +1,6 @@
 import { app, BrowserWindow } from "electron";
 import constants from "node:constants";
+import { randomUUID } from "node:crypto";
 import { access, mkdir } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { join, dirname } from "node:path";
@@ -125,6 +126,10 @@ export async function ensureDataDir(): Promise<number> {
     });
 
     return 0;
+}
+
+export function newSerial() {
+    return randomUUID();
 }
 
 function broadcast(serial: string) {

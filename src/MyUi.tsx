@@ -1,6 +1,6 @@
 import { MouseEventHandler, ReactNode, useState } from "react";
-import ErrorIcon from "../icons/error.svg?react";
-import ArrowIcon from "../icons/arrow.svg?react";
+import ErrorIcon from "./icons/error.svg?react";
+import ArrowIcon from "./icons/arrow.svg?react";
 
 interface ButtonProps {
     children?: ReactNode;
