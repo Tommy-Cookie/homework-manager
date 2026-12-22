@@ -59,6 +59,10 @@ body {
     margin-right: 8px;
 }
 
+.margin-left-container {
+    margin-left: 16px;
+}
+
 ::-webkit-scrollbar {
     width: 8px;
     height: 8px;

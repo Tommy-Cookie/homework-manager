@@ -115,7 +115,7 @@
     background: #f0f0f0;
 }
 
-.my-cate-header:active {
+.my-cate-header:active:not(:has(.my-button:active, .my-input:active)) {
     background: #ddd;
 }
 

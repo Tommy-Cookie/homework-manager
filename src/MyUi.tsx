@@ -10,7 +10,14 @@ interface ButtonProps {
 
 export function Button({ children, label, onClick }: ButtonProps) {
     return (
-        <button className="my-button" onClick={onClick}>
+        <button
+            className="my-button"
+            onClick={(e) => {
+                e.stopPropagation();
+                if (onClick) {
+                    onClick(e);
+                }
+            }}>
             {children}
             <span className="label-wrapper">
                 <span className="wrap-label">{label}</span>

@@ -35,7 +35,7 @@ export default function Open({ serial }: OpenProps) {
                     onZoomReset={zoomReset}
                 />
             </AppToolbar>
-            <div style={{ paddingLeft: 16 }}>
+            <div className="margin-left-container">
                 <div style={{ zoom: zoom / 100 }}>
                     <List
                         serial={serial}
@@ -66,7 +66,7 @@ function ToolBar({
     const t = useT();
 
     return (
-        <>
+        <div className="margin-left-container">
             <span className="open-heading">{date}</span>
             <div className="open-flex">
                 <span className="open-count">
@@ -86,6 +86,6 @@ function ToolBar({
                     <ZoomResetIcon />
                 </Button>
             </div>
-        </>
+        </div>
     );
 }

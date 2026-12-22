@@ -23,6 +23,9 @@ export interface DataEntry {
     content: Record<string, string[]>;
 }
 
+export type DataContent = Record<string, string[]>;
+export type EditDataContent = Record<string, { id: number; text: string }>;
+
 interface DataFile {
     version: number;
     date: string;
