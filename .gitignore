@@ -149,4 +149,4 @@ out/
 .vscode/
 
 # Test files
-data/
+/data
