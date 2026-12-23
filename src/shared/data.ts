@@ -20,16 +20,16 @@ export interface DataEntry {
     date: string;
     serial: string;
     numItems: number;
-    content: Record<string, string[]>;
+    content: DataContent;
 }
 
 export type DataContent = Record<string, string[]>;
-export type EditDataContent = Record<string, { id: number; text: string }>;
+export type EditDataContent = { name: string; id: number; text: string }[];
 
 interface DataFile {
     version: number;
     date: string;
-    entries: Record<string, string[]>;
+    entries: DataContent;
 }
 
 interface SerialFile {

@@ -4,7 +4,7 @@ import "./new.css";
 import useT from "../locale/context";
 import ConfirmIcon from "../icons/confirm.svg?react";
 import Content from "./Content";
-import { EditDataContent } from "../shared/data";
+import { DataContent, DataEntry, EditDataContent } from "../shared/data";
 import AddIcon from "../icons/new.svg?react";
 
 function formatLocalDate(d: Date): string {
@@ -18,7 +18,7 @@ export default function New() {
     const t = useT();
     const [date, _] = useState(() => formatLocalDate(new Date()));
     const [serial, setSerial] = useState("");
-    const [content, setContent] = useState<EditDataContent>({});
+    const [content, setContent] = useState<EditDataContent>([]);
     const [numItems, setNumItems] = useState(0);
     const [id, setId] = useState(0);
 
@@ -29,16 +29,32 @@ export default function New() {
     }, []);
 
     function add() {
-        const newContent = Object.assign({}, content);
-        newContent[""] = { id, text: "" };
+        const newContent = [...content];
+        newContent.push({ name: "", id, text: "" });
         setId(id + 1);
         setContent(newContent);
+    }
+
+    async function confirm() {
+        const con: DataContent = content.reduce(
+            (acc, curr) => ({
+                ...acc,
+                [curr.name]: curr.text
+                    .split(/\r?\n/)
+                    .filter((s) => s.length > 0)
+            }),
+            {}
+        );
+        const data: DataEntry = { date, serial, numItems, content: con };
+        // console.dir(data, { depth: null });
+        await window.api.writeData(data); // TODO: check error
+        window.close();
     }
 
     return (
         <AppContent>
             <AppToolbar>
-                <Toolbar date={date} content={content} numItems={numItems} />
+                <Toolbar date={date} numItems={numItems} onConfirm={confirm} />
             </AppToolbar>
             <div className="margin-left-container">
                 <Content
@@ -56,11 +72,11 @@ export default function New() {
 
 interface ToolbarProps {
     date: string;
-    content: EditDataContent;
     numItems: number;
+    onConfirm: () => void;
 }
 
-function Toolbar({ date, content, numItems }: ToolbarProps) {
+function Toolbar({ date, numItems, onConfirm }: ToolbarProps) {
     const t = useT();
 
     return (
@@ -71,7 +87,7 @@ function Toolbar({ date, content, numItems }: ToolbarProps) {
                     {t("new.items", { c: numItems })}
                 </span>
                 <div className="extend" />
-                <BlueButton label={t("new.confirm")}>
+                <BlueButton label={t("new.confirm")} onClick={onConfirm}>
                     <ConfirmIcon />
                 </BlueButton>
             </div>

@@ -77,7 +77,7 @@ export function Category({ title, children, initialState }: CategoryProps) {
 
     return (
         <div className={`my-cate ${open ? "is-open" : ""}`}>
-            <button
+            <div
                 className="my-cate-header"
                 onClick={() => {
                     setOpen((v) => !v);
@@ -85,7 +85,7 @@ export function Category({ title, children, initialState }: CategoryProps) {
                 aria-expanded={open}>
                 <ArrowIcon className="my-cate-arrow" />
                 <div className="my-cate-title">{title}</div>
-            </button>
+            </div>
             <div className="my-cate-body">
                 <div className="my-cate-body-inner">{children}</div>
             </div>

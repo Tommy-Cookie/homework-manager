@@ -145,5 +145,8 @@ vite.config.ts.timestamp-*
 # Electron-Forge
 out/
 
-# Editor Config
+# Editor config
 .vscode/
+
+# Test files
+data/
