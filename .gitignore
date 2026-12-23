@@ -146,7 +146,7 @@ vite.config.ts.timestamp-*
 out/
 
 # Editor config
-.vscode/
+/.vscode
 
 # Test files
 /data
