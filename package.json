@@ -7,7 +7,7 @@
     "keywords": [],
     "license": "MIT",
     "author": {
-        "name": "Tommy-Cookie <Tommy-Cookie@users.noreply.github.com>",
+        "name": "Tommy-Cookie",
         "email": "Tommy-Cookie@users.noreply.github.com"
     },
     "main": ".vite/build/main.cjs",
