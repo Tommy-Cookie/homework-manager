@@ -7,8 +7,8 @@
     "keywords": [],
     "license": "MIT",
     "author": {
-        "name": "TommyCookie_",
-        "email": "tommycookie@163.com"
+        "name": "Tommy-Cookie <Tommy-Cookie@users.noreply.github.com>",
+        "email": "Tommy-Cookie@users.noreply.github.com"
     },
     "main": ".vite/build/main.cjs",
     "scripts": {
