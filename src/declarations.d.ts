@@ -2,20 +2,30 @@
 declare module "*.css";
 
 import type { CardEntry, DataEntry } from "./shared/data";
-import type { WindowIds } from "./main";
+import type { OpenWindowOptions, WindowIds } from "./main";
+import type { Event, MessageBoxOptions, MessageBoxReturnValue } from "electron";
 
 declare global {
     interface Window {
         api: {
             listEntries: () => Promise<CardEntry[] | null>;
             readData: (serial: string) => Promise<DataEntry | null>;
-            writeData: (data: DataEntry) => Promise<number>;
+            writeData: (data: DataEntry, override = false) => Promise<number>;
             openWindow: (
                 id: WindowIds,
-                params?: Record<string, string>
-            ) => void;
+                params?: Record<string, string>,
+                options: OpenWindowOptions = {}
+            ) => Promise<void>;
             onDataChanged: (cb: (serial: string) => void) => () => void;
-            newSerial: () => string;
+            newSerial: () => Promise<string>;
+            destoryWindow: () => Promise<void>;
+            attachCloseMessage: (
+                options: MessageBoxOptions,
+                closeId: number
+            ) => Promise<void>;
+            messageBox: (
+                options: MessageBoxOptions
+            ) => Promise<MessageBoxReturnValue>;
         };
     }
 }

@@ -1,9 +1,9 @@
 import { app, BrowserWindow } from "electron";
 import constants from "node:constants";
 import { randomUUID } from "node:crypto";
-import { access, mkdir } from "node:fs";
+import { access, mkdir } from "node:fs/promises";
 import { readFile, writeFile } from "node:fs/promises";
-import { join, dirname } from "node:path";
+import { join } from "node:path";
 
 interface SerialEntry {
     serial: string;
@@ -23,7 +23,7 @@ export interface DataEntry {
     content: DataContent;
 }
 
-export type DataContent = Record<string, string[]>;
+export type DataContent = { name: string; list: string[] }[];
 export type EditDataContent = { name: string; id: number; text: string }[];
 
 interface DataFile {
@@ -81,7 +81,7 @@ export async function readData(serial: string): Promise<DataEntry | null> {
     if (raw.version !== dataFileVersion) return null;
 
     let count = 0;
-    for (const v of Object.values(raw.entries)) count += v.length;
+    for (const v of Object.values(raw.entries)) count += v.list.length;
 
     const result: DataEntry = {
         date: raw.date,
@@ -92,7 +92,15 @@ export async function readData(serial: string): Promise<DataEntry | null> {
     return result;
 }
 
-export async function writeData(data: DataEntry): Promise<number> {
+export async function writeData(
+    data: DataEntry,
+    override: boolean
+): Promise<number> {
+    const serialFile = await readSerialFile();
+    if (!serialFile) return -1;
+
+    if (!override && data.date in serialFile) return 1;
+
     await writeFile(
         join(dataDir, `${data.serial}.json`),
         JSON.stringify({
@@ -101,9 +109,6 @@ export async function writeData(data: DataEntry): Promise<number> {
             entries: data.content
         })
     );
-
-    const serialFile = await readSerialFile();
-    if (!serialFile) return -1;
 
     serialFile[data.date] = { serial: data.serial, numItems: data.numItems };
     await writeFile(
@@ -115,20 +120,18 @@ export async function writeData(data: DataEntry): Promise<number> {
     return 0;
 }
 
-export async function ensureDataDir(): Promise<number> {
-    await mkdir(dataDir, { recursive: true }, () => {
-        return 1;
-    });
+export async function ensureDataDir() {
+    await mkdir(dataDir, { recursive: true });
 
-    await access(serialFilePath, constants.F_OK, async () => {
+    try {
+        await access(serialFilePath, constants.F_OK);
+    } catch {
         const emptyFile: SerialFile = {
             version: serialFileVersion,
             entries: {}
         };
         await writeFile(serialFilePath, JSON.stringify(emptyFile));
-    });
-
-    return 0;
+    }
 }
 
 export function newSerial() {

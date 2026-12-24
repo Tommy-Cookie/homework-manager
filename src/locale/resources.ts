@@ -25,7 +25,25 @@ interface Entry {
         zoomOut: string;
         zoomReset: string;
     };
-    new: { items: string; confirm: string; add: string; remove: string };
+    new: {
+        items: string;
+        confirm: string;
+        add: string;
+        remove: string;
+        up: string;
+        down: string;
+        closeMessage: {
+            title: string;
+            message: string;
+            close: string;
+            cancel: string;
+        };
+        dupMessage: {
+            title: string;
+            message: string;
+            okay: string;
+        };
+    };
 }
 
 export const resources = {
@@ -60,7 +78,20 @@ export const resources = {
             items: "{c} item(s)",
             confirm: "Confirm",
             add: "Add",
-            remove: "Remove"
+            remove: "Remove",
+            up: "Move Up",
+            down: "Move Down",
+            closeMessage: {
+                title: "Unsaved Work",
+                message: "Unsaved work, close window?",
+                close: "Close",
+                cancel: "Cancel"
+            },
+            dupMessage: {
+                title: "Duplicated Date",
+                message: "Cannot create 2 homeworks with a duplicated date",
+                okay: "Okay"
+            }
         }
     },
     zh: {
@@ -90,7 +121,25 @@ export const resources = {
             zoomOut: "缩小",
             zoomReset: "重置"
         },
-        new: { items: "{c} 项", confirm: "确定", add: "#", remove: "#" }
+        new: {
+            items: "{c} 项",
+            confirm: "确定",
+            add: "#",
+            remove: "#",
+            up: "Move Up",
+            down: "Move Down",
+            closeMessage: {
+                title: "Unsaved work",
+                message: "Unsaved work, close window?",
+                close: "Close",
+                cancel: "Cancel"
+            },
+            dupMessage: {
+                title: "Duplicated Date",
+                message: "Cannot create 2 homeworks with a duplicated date",
+                okay: "Okay"
+            }
+        }
     }
 } as const satisfies Record<string, Entry>;
 

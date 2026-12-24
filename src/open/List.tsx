@@ -47,8 +47,8 @@ export default function List({ serial, setDate, setCount }: ListProps) {
         );
     if (loading) return <p className="open-loading">{t("open.loading")}</p>;
 
-    return Object.entries(data!.content).map(([k, v], i) => (
-        <Item key={i} cate={k} items={v} />
+    return data!.content.map((v, i) => (
+        <Item key={i} cate={v.name} items={v.list} />
     ));
 }
 

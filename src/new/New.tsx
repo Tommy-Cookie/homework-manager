@@ -36,19 +36,27 @@ export default function New() {
     }
 
     async function confirm() {
-        const con: DataContent = content.reduce(
-            (acc, curr) => ({
-                ...acc,
-                [curr.name]: curr.text
-                    .split(/\r?\n/)
-                    .filter((s) => s.length > 0)
-            }),
-            {}
-        );
+        const con: DataContent = [];
+        for (const e of content) {
+            con.push({
+                name: e.name,
+                list: e.text.split(/\r?\n/).filter((s) => s.length > 0)
+            });
+        }
         const data: DataEntry = { date, serial, numItems, content: con };
         // console.dir(data, { depth: null });
-        await window.api.writeData(data); // TODO: check error
-        window.close();
+        const result = await window.api.writeData(data);
+        console.log(result);
+
+        if (result === 1)
+            await window.api.messageBox({
+                type: "error",
+                title: t("new.dupMessage.title"),
+                message: t("new.dupMessage.message"),
+                buttons: [t("new.dupMessage.okay")]
+            });
+
+        if (result === 0) await window.api.destoryWindow();
     }
 
     return (

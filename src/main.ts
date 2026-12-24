@@ -1,4 +1,12 @@
-import { app, BrowserWindow, ipcMain, Menu } from "electron";
+import {
+    app,
+    BrowserWindow,
+    dialog,
+    Event,
+    ipcMain,
+    Menu,
+    MessageBoxOptions
+} from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 import {
@@ -59,10 +67,15 @@ export type WindowIds = "main" | "settings" | "new" | "edit" | "open";
 
 const windows = new Map<string, BrowserWindow>();
 
+export interface OpenWindowOptions {
+    width?: number;
+    height?: number;
+}
+
 function openWindow(
     key: WindowIds,
     params?: Record<string, string>,
-    options: { width?: number; height?: number } = {}
+    options: OpenWindowOptions = {}
 ) {
     const id = params ? `${key}:${JSON.stringify(params)}` : key;
 
@@ -139,10 +152,31 @@ app.on("window-all-closed", () => {
 
 ipcMain.handle("data:list", () => listEntries());
 ipcMain.handle("data:read", (_, serial: string) => readData(serial));
-ipcMain.handle("data:write", (_, content: DataEntry) => writeData(content));
+ipcMain.handle("data:write", (_, content: DataEntry, override: boolean) =>
+    writeData(content, override)
+);
 ipcMain.handle("data:ns", (_) => newSerial());
 ipcMain.handle(
     "window:open",
-    (_: any, id: WindowIds, params?: Record<string, string>) =>
+    (_, id: WindowIds, params?: Record<string, string>) =>
         openWindow(id, params)
 );
+ipcMain.handle("window:destory", (e) => {
+    BrowserWindow.fromWebContents(e.sender)?.destroy();
+});
+ipcMain.handle(
+    "window:attach-close-opt",
+    (e, options: MessageBoxOptions, closeId: number) => {
+        const win = BrowserWindow.fromWebContents(e.sender)!;
+        BrowserWindow.fromWebContents(e.sender)?.on("close", async (e) => {
+            e.preventDefault();
+
+            const { response } = await dialog.showMessageBox(win, options);
+            if (response === closeId) win.destroy();
+        });
+    }
+);
+ipcMain.handle("window:message", async (e, options: MessageBoxOptions) => {
+    const win = BrowserWindow.fromWebContents(e.sender);
+    return await dialog.showMessageBox(win!, options);
+});

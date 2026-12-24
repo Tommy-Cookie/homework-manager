@@ -1,7 +1,9 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Button, Category } from "../MyUi";
 import { EditDataContent } from "../shared/data";
 import CrossIcon from "../icons/cross.svg?react";
+import UpIcon from "../icons/up.svg?react";
+import DownIcon from "../icons/down.svg?react";
 import useT from "../locale/context";
 
 interface ContentProps {
@@ -16,6 +18,23 @@ export default function Content({
     setNumItems
 }: ContentProps) {
     const t = useT();
+
+    useEffect(() => {
+        window.api.attachCloseMessage(
+            {
+                type: "question",
+                title: t("new.closeMessage.title"),
+                message: t("new.closeMessage.message"),
+                buttons: [
+                    t("new.closeMessage.close"),
+                    t("new.closeMessage.cancel")
+                ],
+                defaultId: 1,
+                cancelId: 1
+            },
+            0
+        );
+    }, []);
 
     useMemo(() => {
         const lines = Object.values(content).reduce(
@@ -38,8 +57,20 @@ export default function Content({
             prev.map((c) => (c.id === id ? { ...c, text } : c))
         );
 
+    const move = (id: number, direction: -1 | 1) =>
+        setContent((prev) => {
+            const index = prev.findIndex((c) => c.id === id);
+            const target = index + direction;
+            if (index < 0 || target < 0 || target >= prev.length) return prev;
+
+            const next = [...prev];
+            [next[index], next[target]] = [next[target], next[index]];
+            return next;
+        });
+
     return content.map((v) => (
         <Category
+            initialState={true}
             title={
                 <div className="flex-container">
                     <input
@@ -48,6 +79,22 @@ export default function Content({
                         onChange={(e) => changeName(v.id, e.target.value)}
                         onClick={(e) => e.stopPropagation()}></input>
                     <div className="extend" />
+                    <Button
+                        label={t("new.up")}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            move(v.id, -1);
+                        }}>
+                        <UpIcon />
+                    </Button>
+                    <Button
+                        label={t("new.down")}
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            move(v.id, 1);
+                        }}>
+                        <DownIcon />
+                    </Button>
                     <Button
                         label={t("new.remove")}
                         onClick={(e) => {
