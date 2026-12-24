@@ -45,7 +45,7 @@ export default function New() {
         }
         const data: DataEntry = { date, serial, numItems, content: con };
         // console.dir(data, { depth: null });
-        const result = await window.api.writeData(data);
+        const result = await window.api.writeData(data, false);
         console.log(result);
 
         if (result === 1)

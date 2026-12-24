@@ -10,7 +10,7 @@ declare global {
         api: {
             listEntries: () => Promise<CardEntry[] | null>;
             readData: (serial: string) => Promise<DataEntry | null>;
-            writeData: (data: DataEntry, override = false) => Promise<number>;
+            writeData: (data: DataEntry, override: boolean) => Promise<number>;
             openWindow: (
                 id: WindowIds,
                 params?: Record<string, string>,

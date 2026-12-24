@@ -8,7 +8,7 @@ import { WindowIds } from "./main";
 contextBridge.exposeInMainWorld("api", {
     listEntries: () => ipcRenderer.invoke("data:list"),
     readData: (serial: string) => ipcRenderer.invoke("data:read", serial),
-    writeData: (content: DataEntry, override = false) =>
+    writeData: (content: DataEntry, override: boolean) =>
         ipcRenderer.invoke("data:write", content, override),
     openWindow: (id: WindowIds, params?: Record<string, string>) =>
         ipcRenderer.invoke("window:open", id, params),
