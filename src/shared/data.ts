@@ -97,7 +97,7 @@ export async function writeData(
     override: boolean
 ): Promise<number> {
     const serialFile = await readSerialFile();
-    if (!serialFile) return -1;
+    if (serialFile === null) return -1;
 
     if (!override && data.date in serialFile) return 1;
 
@@ -132,6 +132,13 @@ export async function ensureDataDir() {
         };
         await writeFile(serialFilePath, JSON.stringify(emptyFile));
     }
+}
+
+export async function isDateExists(date: string) {
+    const serial = await readSerialFile();
+    if (serial === null) return true;
+
+    return date in serial;
 }
 
 export function newSerial() {

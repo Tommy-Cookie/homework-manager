@@ -21,10 +21,12 @@ export default function New() {
     const [content, setContent] = useState<EditDataContent>([]);
     const [numItems, setNumItems] = useState(0);
     const [id, setId] = useState(0);
+    const [dupDate, setDupDate] = useState(false);
 
     useEffect(() => {
         (async () => {
             setSerial(await window.api.newSerial());
+            setDupDate(await window.api.isDateExists(date));
         })();
     }, []);
 
@@ -62,7 +64,12 @@ export default function New() {
     return (
         <AppContent>
             <AppToolbar>
-                <Toolbar date={date} numItems={numItems} onConfirm={confirm} />
+                <Toolbar
+                    date={date}
+                    numItems={numItems}
+                    onConfirm={confirm}
+                    dupDate={dupDate}
+                />
             </AppToolbar>
             <div className="margin-left-container">
                 <Content
@@ -82,9 +89,10 @@ interface ToolbarProps {
     date: string;
     numItems: number;
     onConfirm: () => void;
+    dupDate: boolean;
 }
 
-function Toolbar({ date, numItems, onConfirm }: ToolbarProps) {
+function Toolbar({ date, numItems, onConfirm, dupDate }: ToolbarProps) {
     const t = useT();
 
     return (
@@ -94,6 +102,13 @@ function Toolbar({ date, numItems, onConfirm }: ToolbarProps) {
                 <span className="new-count">
                     {t("new.items", { c: numItems })}
                 </span>
+                {dupDate ? (
+                    <span className="new-count new-red">
+                        {t("new.dupDate")}
+                    </span>
+                ) : (
+                    <></>
+                )}
                 <div className="extend" />
                 <BlueButton label={t("new.confirm")} onClick={onConfirm}>
                     <ConfirmIcon />

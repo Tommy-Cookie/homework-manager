@@ -12,6 +12,7 @@ import started from "electron-squirrel-startup";
 import {
     DataEntry,
     ensureDataDir,
+    isDateExists,
     listEntries,
     newSerial,
     readData,
@@ -156,6 +157,7 @@ ipcMain.handle("data:write", (_, content: DataEntry, override: boolean) =>
     writeData(content, override)
 );
 ipcMain.handle("data:ns", (_) => newSerial());
+ipcMain.handle("data:exist", (_, date: string) => isDateExists(date));
 ipcMain.handle(
     "window:open",
     (_, id: WindowIds, params?: Record<string, string>) =>

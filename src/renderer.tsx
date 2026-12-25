@@ -44,7 +44,7 @@ function Root() {
 const root = createRoot(document.querySelector("#root")!);
 root.render(
     <StrictMode>
-        <LocaleProvider lang="en">
+        <LocaleProvider lang="zh">
             <Root />
         </LocaleProvider>
     </StrictMode>

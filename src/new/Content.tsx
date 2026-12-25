@@ -26,13 +26,13 @@ export default function Content({
                 title: t("new.closeMessage.title"),
                 message: t("new.closeMessage.message"),
                 buttons: [
-                    t("new.closeMessage.close"),
-                    t("new.closeMessage.cancel")
+                    t("new.closeMessage.cancel"),
+                    t("new.closeMessage.close")
                 ],
                 defaultId: 1,
                 cancelId: 1
             },
-            0
+            1
         );
     }, []);
 

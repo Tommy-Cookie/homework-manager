@@ -43,6 +43,7 @@ interface Entry {
             message: string;
             okay: string;
         };
+        dupDate: string;
     };
 }
 
@@ -83,15 +84,16 @@ export const resources = {
             down: "Move Down",
             closeMessage: {
                 title: "Unsaved Work",
-                message: "Unsaved work, close window?",
-                close: "Close",
-                cancel: "Cancel"
+                message: "Unsaved work, discard content?",
+                close: "Discard",
+                cancel: "Keep Editing"
             },
             dupMessage: {
                 title: "Duplicated Date",
                 message: "Cannot create 2 homeworks with a duplicated date",
                 okay: "Okay"
-            }
+            },
+            dupDate: "Duplicated Date!"
         }
     },
     zh: {
@@ -124,21 +126,22 @@ export const resources = {
         new: {
             items: "{c} 项",
             confirm: "确定",
-            add: "#",
-            remove: "#",
-            up: "Move Up",
-            down: "Move Down",
+            add: "添加",
+            remove: "移除",
+            up: "上移",
+            down: "下移",
             closeMessage: {
-                title: "Unsaved work",
-                message: "Unsaved work, close window?",
-                close: "Close",
-                cancel: "Cancel"
+                title: "未保存的作业",
+                message: "作业未保存，丢弃?",
+                close: "丢弃",
+                cancel: "继续编辑"
             },
             dupMessage: {
-                title: "Duplicated Date",
-                message: "Cannot create 2 homeworks with a duplicated date",
-                okay: "Okay"
-            }
+                title: "重复的日期",
+                message: "不能创建两个拥有相同日期的作业",
+                okay: "好的"
+            },
+            dupDate: "重复的日期!"
         }
     }
 } as const satisfies Record<string, Entry>;

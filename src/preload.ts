@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld("api", {
         return () => ipcRenderer.removeListener("data:changed", listener);
     },
     newSerial: () => ipcRenderer.invoke("data:ns"),
+    isDateExists: (date: string) => ipcRenderer.invoke("data:exist", date),
     destoryWindow: () => ipcRenderer.invoke("window:destory"),
     attachCloseMessage: (options: MessageBoxOptions, closeId: number) =>
         ipcRenderer.invoke("window:attach-close-opt", options, closeId),

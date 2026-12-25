@@ -18,6 +18,7 @@ declare global {
             ) => Promise<void>;
             onDataChanged: (cb: (serial: string) => void) => () => void;
             newSerial: () => Promise<string>;
+            isDateExists: (date: string) => Promise<boolean>;
             destoryWindow: () => Promise<void>;
             attachCloseMessage: (
                 options: MessageBoxOptions,
