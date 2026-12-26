@@ -74,7 +74,7 @@ export const resources = {
                 message:
                     "Do you really want to delete this homework?\nTHIS ACTION CAN'T BE UNDONE!",
                 delete: "Delete",
-                cancel: "Keep"
+                cancel: "Cancel"
             }
         },
         open: {
@@ -98,8 +98,8 @@ export const resources = {
             closeMessage: {
                 title: "Unsaved Work",
                 message: "Unsaved work, discard content?",
-                close: "Discard",
-                cancel: "Keep Editing"
+                close: "Close",
+                cancel: "Cancel"
             },
             dupMessage: {
                 title: "Duplicated Date",
@@ -128,7 +128,7 @@ export const resources = {
                 title: "删除作业",
                 message: "真的要删除这个作业吗?\n此操作不可逆!",
                 delete: "删除",
-                cancel: "保留"
+                cancel: "取消"
             }
         },
         open: {
@@ -153,7 +153,7 @@ export const resources = {
                 title: "未保存的作业",
                 message: "作业未保存，丢弃?",
                 close: "丢弃",
-                cancel: "继续编辑"
+                cancel: "取消"
             },
             dupMessage: {
                 title: "重复的日期",
