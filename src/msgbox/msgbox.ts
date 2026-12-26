@@ -31,7 +31,10 @@ export function createMessageBoxFor(parent: BrowserWindow): MessageBox {
         win.loadURL(`${MESSAGE_BOX_VITE_DEV_SERVER_URL}/src/msgbox/box.html`);
     } else {
         win.loadFile(
-            join(__dirname, `../renderer/${MESSAGE_BOX_VITE_NAME}/box.html`)
+            join(
+                __dirname,
+                `../renderer/${MESSAGE_BOX_VITE_NAME}/src/msgbox/box.html`
+            )
         );
     }
 

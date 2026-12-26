@@ -21,7 +21,7 @@ interface NewProps {
 
 export default function New({ edit, serial: s }: NewProps) {
     const t = useT();
-    const [date, setDate] = useState(t("new.loading"));
+    const [date, setDate] = useState(formatLocalDate(new Date()));
     const [serial, setSerial] = useState("");
     const [content, setContent] = useState<EditDataContent>([]);
     const [numItems, setNumItems] = useState(0);
@@ -31,7 +31,6 @@ export default function New({ edit, serial: s }: NewProps) {
     useEffect(() => {
         if (!edit)
             (async () => {
-                setDate(formatLocalDate(new Date()));
                 setSerial(await window.api.newSerial());
                 setDupDate(await window.api.isDateExists(date));
             })();
