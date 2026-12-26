@@ -2,7 +2,7 @@
 // See the Electron documentation for details on how to use preload scripts:
 // https://www.electronjs.org/docs/latest/tutorial/process-model#preload-scripts
 import { contextBridge, Event, ipcRenderer, MessageBoxOptions } from "electron";
-import { DataEntry, newSerial } from "./shared/data";
+import { DataEntry, deleteData, newSerial } from "./shared/data";
 import { WindowIds } from "./main";
 
 contextBridge.exposeInMainWorld("api", {
@@ -10,6 +10,7 @@ contextBridge.exposeInMainWorld("api", {
     readData: (serial: string) => ipcRenderer.invoke("data:read", serial),
     writeData: (content: DataEntry, override: boolean) =>
         ipcRenderer.invoke("data:write", content, override),
+    deleteData: (serial: string) => ipcRenderer.invoke("data:delete", serial),
     openWindow: (id: WindowIds, params?: Record<string, string>) =>
         ipcRenderer.invoke("window:open", id, params),
     onDataChanged: (cb: (serial: string) => void) => {

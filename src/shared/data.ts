@@ -1,7 +1,7 @@
 import { app, BrowserWindow } from "electron";
 import constants from "node:constants";
 import { randomUUID } from "node:crypto";
-import { access, mkdir } from "node:fs/promises";
+import { access, mkdir, rm } from "node:fs/promises";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -62,6 +62,16 @@ async function readSerialFile(): Promise<SerialEntries | null> {
     return file.entries;
 }
 
+async function writeSerialFile(data: SerialEntries) {
+    await writeFile(
+        serialFilePath,
+        JSON.stringify({
+            version: serialFileVersion,
+            entries: data
+        } satisfies SerialFile)
+    );
+}
+
 export async function listEntries(): Promise<CardEntry[] | null> {
     const serial = await readSerialFile();
     if (serial === null) return null;
@@ -110,12 +120,24 @@ export async function writeData(
     );
 
     serialFile[data.date] = { serial: data.serial, numItems: data.numItems };
-    await writeFile(
-        serialFilePath,
-        JSON.stringify({ version: serialFileVersion, entries: serialFile })
-    );
+    await writeSerialFile(serialFile);
 
     broadcast(data.serial);
+    return 0;
+}
+
+export async function deleteData(serial: string): Promise<number> {
+    rm(join(dataDir, `${serial}.json`));
+
+    const serialFile = await readSerialFile();
+    if (serialFile === null) return -1;
+
+    for (const [k, v] of Object.entries(serialFile)) {
+        if (v.serial === serial) delete serialFile[k];
+    }
+    await writeSerialFile(serialFile);
+
+    broadcast(serial);
     return 0;
 }
 

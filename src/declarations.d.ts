@@ -11,6 +11,7 @@ declare global {
             listEntries: () => Promise<CardEntry[] | null>;
             readData: (serial: string) => Promise<DataEntry | null>;
             writeData: (data: DataEntry, override: boolean) => Promise<number>;
+            deleteData: (serial: string) => Promise<number>;
             openWindow: (
                 id: WindowIds,
                 params?: Record<string, string>,

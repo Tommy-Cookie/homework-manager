@@ -75,6 +75,21 @@ interface CardProps {
 
 function Card({ date, numItems, serial }: CardProps) {
     const t = useT();
+
+    async function askDelete() {
+        const { response } = await window.api.messageBox({
+            title: t("card.deleteMessage.title"),
+            message: t("card.deleteMessage.message"),
+            buttons: [
+                t("card.deleteMessage.cancel"),
+                t("card.deleteMessage.delete")
+            ],
+            defaultId: 0,
+            cancelId: 0
+        });
+        if (response === 1) await window.api.deleteData(serial);
+    }
+
     return (
         <div
             className="card"
@@ -92,7 +107,10 @@ function Card({ date, numItems, serial }: CardProps) {
                 </Button>
                 <Button
                     label={t("card.trash")}
-                    onClick={(e) => e.stopPropagation()}>
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        askDelete();
+                    }}>
                     <TrashIcon />
                 </Button>
             </div>

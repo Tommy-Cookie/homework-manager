@@ -13,6 +13,12 @@ interface Entry {
         loading: string;
         noRecord: string;
         error: string;
+        deleteMessage: {
+            title: string;
+            message: string;
+            delete: string;
+            cancel: string;
+        };
     };
     open: {
         loading: string;
@@ -63,7 +69,14 @@ export const resources = {
             items: "{c} items(s)",
             loading: ". . .",
             noRecord: "No homeworks yet",
-            error: "Oops! Something went wrong"
+            error: "Oops! Something went wrong",
+            deleteMessage: {
+                title: "Delete Homework",
+                message:
+                    "Do you really want to delete this homework?\nTHIS ACTION CAN'T BE UNDONE!",
+                delete: "Delete",
+                cancel: "Keep"
+            }
         },
         open: {
             loading: ". . .",
@@ -112,7 +125,13 @@ export const resources = {
             items: "{c} 项",
             loading: ". . .",
             noRecord: "没有作业",
-            error: "出错啦！"
+            error: "出错啦！",
+            deleteMessage: {
+                title: "删除作业",
+                message: "真的要删除这个作业吗?\n此操作不可逆!",
+                delete: "删除",
+                cancel: "保留"
+            }
         },
         open: {
             loading: ". . .",
@@ -144,7 +163,7 @@ export const resources = {
                 okay: "好的"
             },
             dupDate: "重复的日期!",
-            loading: "Loading"
+            loading: "加载中"
         }
     }
 } as const satisfies Record<string, Entry>;

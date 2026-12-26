@@ -11,6 +11,7 @@ import path from "node:path";
 import started from "electron-squirrel-startup";
 import {
     DataEntry,
+    deleteData,
     ensureDataDir,
     isDateExists,
     listEntries,
@@ -164,8 +165,10 @@ ipcMain.handle("data:read", (_, serial: string) => readData(serial));
 ipcMain.handle("data:write", (_, content: DataEntry, override: boolean) =>
     writeData(content, override)
 );
+ipcMain.handle("data:delete", (_, serial: string) => deleteData(serial));
 ipcMain.handle("data:ns", (_) => newSerial());
 ipcMain.handle("data:exist", (_, date: string) => isDateExists(date));
+
 ipcMain.handle(
     "window:open",
     (_, id: WindowIds, params?: Record<string, string>) =>
