@@ -22,15 +22,13 @@ export default function Content({
     useEffect(() => {
         window.api.attachCloseMessage(
             {
-                type: "question",
                 title: t("new.closeMessage.title"),
                 message: t("new.closeMessage.message"),
                 buttons: [
                     t("new.closeMessage.cancel"),
                     t("new.closeMessage.close")
                 ],
-                defaultId: 1,
-                cancelId: 1
+                defaultId: 0
             },
             1
         );

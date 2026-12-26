@@ -9,14 +9,14 @@ import { FuseV1Options, FuseVersion } from "@electron/fuses";
 
 const config: ForgeConfig = {
     packagerConfig: {
-        asar: true,
+        asar: true
     },
     rebuildConfig: {},
     makers: [
         new MakerSquirrel({}),
         new MakerZIP({}, ["darwin"]),
         new MakerRpm({}),
-        new MakerDeb({}),
+        new MakerDeb({})
     ],
     plugins: [
         new VitePlugin({
@@ -27,20 +27,29 @@ const config: ForgeConfig = {
                     // `entry` is just an alias for `build.lib.entry` in the corresponding file of `config`.
                     entry: "src/main.ts",
                     config: "vite.main.config.mts",
-                    target: "main",
+                    target: "main"
                 },
                 {
                     entry: "src/preload.ts",
                     config: "vite.preload.config.mts",
-                    target: "preload",
+                    target: "preload"
                 },
+                {
+                    entry: "src/msgbox-preload.ts",
+                    config: "vite.preload.config.mts",
+                    target: "preload"
+                }
             ],
             renderer: [
                 {
                     name: "main_window",
-                    config: "vite.renderer.config.mts",
+                    config: "vite.renderer.config.mts"
                 },
-            ],
+                {
+                    name: "message_box",
+                    config: "vite.msgbox.config.mts"
+                }
+            ]
         }),
         // Fuses are used to enable/disable various Electron functionality
         // at package time, before code signing the application
@@ -51,9 +60,9 @@ const config: ForgeConfig = {
             [FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
             [FuseV1Options.EnableNodeCliInspectArguments]: false,
             [FuseV1Options.EnableEmbeddedAsarIntegrityValidation]: true,
-            [FuseV1Options.OnlyLoadAppFromAsar]: true,
-        }),
-    ],
+            [FuseV1Options.OnlyLoadAppFromAsar]: true
+        })
+    ]
 };
 
 export default config;

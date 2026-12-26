@@ -4,6 +4,7 @@ declare module "*.css";
 import type { CardEntry, DataEntry } from "./shared/data";
 import type { OpenWindowOptions, WindowIds } from "./main";
 import type { Event, MessageBoxOptions, MessageBoxReturnValue } from "electron";
+import { MessageBoxConfig } from "./msgbox/msgbox";
 
 declare global {
     interface Window {
@@ -22,12 +23,11 @@ declare global {
             isDateExists: (date: string) => Promise<boolean>;
             destoryWindow: () => Promise<void>;
             attachCloseMessage: (
-                options: MessageBoxOptions,
+                config: MessageBoxConfig,
                 closeId: number
             ) => Promise<void>;
-            messageBox: (
-                options: MessageBoxOptions
-            ) => Promise<MessageBoxReturnValue>;
+            messageBox: (config: MessageBoxConfig) => Promise<number>;
+            prewarmMessageBox: () => Promise<void>;
             setPop: () => Promise<void>;
         };
     }

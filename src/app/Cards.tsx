@@ -5,6 +5,7 @@ import TrashIcon from "../icons/trash.svg?react";
 import useT from "../locale/context";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CardEntry } from "../shared/data";
+import { prewarmMessageBox } from "../msgbox/msgbox";
 
 interface CardsProps {
     query: string;
@@ -34,6 +35,10 @@ export default function Cards({ query }: CardsProps) {
     useEffect(() => {
         const unsubscribe = window.api.onDataChanged(load);
         return unsubscribe;
+    }, []);
+
+    useEffect(() => {
+        window.api.prewarmMessageBox();
     }, []);
 
     const filtered = useMemo(() => {
@@ -77,15 +82,14 @@ function Card({ date, numItems, serial }: CardProps) {
     const t = useT();
 
     async function askDelete() {
-        const { response } = await window.api.messageBox({
+        const response = await window.api.messageBox({
             title: t("card.deleteMessage.title"),
             message: t("card.deleteMessage.message"),
             buttons: [
                 t("card.deleteMessage.cancel"),
                 t("card.deleteMessage.delete")
             ],
-            defaultId: 0,
-            cancelId: 0
+            defaultId: 0
         });
         if (response === 1) await window.api.deleteData(serial);
     }

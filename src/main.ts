@@ -18,6 +18,11 @@ import {
     readData,
     writeData
 } from "./shared/data";
+import {
+    MessageBoxConfig,
+    prewarmMessageBox,
+    showMessageBox
+} from "./msgbox/msgbox";
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -168,18 +173,16 @@ ipcMain.handle("data:delete", (_, serial: string) => deleteData(serial));
 ipcMain.handle("data:ns", (_) => newSerial());
 ipcMain.handle("data:exist", (_, date: string) => isDateExists(date));
 
-ipcMain.handle(
-    "window:open",
-    (_, id: WindowIds, params?: Record<string, string>) =>
-        openWindow(id, params)
+ipcMain.on("window:open", (_, id: WindowIds, params?: Record<string, string>) =>
+    openWindow(id, params)
 );
-ipcMain.handle("window:destory", (e) => {
+ipcMain.on("window:destory", (e) => {
     const win = BrowserWindow.fromWebContents(e.sender)!;
     win.destroy();
 });
-ipcMain.handle(
+ipcMain.on(
     "window:attach-close-opt",
-    (e, options: MessageBoxOptions, closeId: number) => {
+    (e, config: MessageBoxConfig, closeId: number) => {
         const win = BrowserWindow.fromWebContents(e.sender)!;
 
         if (attached.has(win.webContents.id)) return;
@@ -190,18 +193,24 @@ ipcMain.handle(
 
             e.preventDefault();
 
-            const { response } = await dialog.showMessageBox(win, options);
+            prewarmMessageBox(win);
+            const response = await showMessageBox(win, config);
             if (response === closeId) {
                 win.destroy();
             }
         });
     }
 );
-ipcMain.handle("window:message", async (e, options: MessageBoxOptions) => {
-    const win = BrowserWindow.fromWebContents(e.sender);
-    return await dialog.showMessageBox(win!, options);
+ipcMain.handle("window:message", async (e, config: MessageBoxConfig) => {
+    const win = BrowserWindow.fromWebContents(e.sender)!;
+    prewarmMessageBox(win);
+    return await showMessageBox(win, config);
 });
-ipcMain.handle("window:setpop", (e) => {
+ipcMain.on("window:setpop", (e) => {
     const win = BrowserWindow.fromWebContents(e.sender)!;
     shouldPopup.add(win.webContents.id);
+});
+ipcMain.on("window:prewarm", (e) => {
+    const win = BrowserWindow.fromWebContents(e.sender)!;
+    prewarmMessageBox(win);
 });

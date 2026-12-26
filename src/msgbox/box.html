@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            html,
+            body {
+                margin: 0;
+            }
+            body {
+                display: flex;
+            }
+            .con {
+                flex: 1;
+                padding: 8px;
+                display: flex;
+                flex-direction: column;
+            }
+            pre {
+                margin: 0 0 auto;
+                font-family: inherit;
+                max-height: 240px;
+                overflow-y: auto;
+            }
+            #btns {
+                display: flex;
+                justify-content: flex-end;
+            }
+            .btn {
+                border: 1px solid #999;
+                border-radius: 8px;
+                padding: 4px 8px 4px 8px;
+                margin: 4px;
+                background: #fff;
+                transition: all 0.2s;
+                cursor: pointer;
+                align-items: center;
+                user-select: none;
+                min-width: 100px;
+                box-shadow: 0 0 0 0 #999;
+            }
+            .btn:hover {
+                box-shadow: 0 0 0 1px #999;
+            }
+            .btn:active {
+                background: #eee;
+            }
+            .def {
+                border: none;
+                box-shadow: none;
+                background: #49f;
+                color: white;
+            }
+            .def:hover {
+                background: #38e;
+                box-shadow: none;
+            }
+            .def:active {
+                background: #27d;
+            }
+            ::-webkit-scrollbar {
+                width: 8px;
+                height: 8px;
+            }
+
+            ::-webkit-scrollbar-track {
+                background: transparent;
+                margin: 4px 0;
+            }
+
+            ::-webkit-scrollbar-thumb {
+                background: #aaa;
+                border-radius: 4px;
+            }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #999;
+            }
+
+            ::-webkit-scrollbar-thumb:active {
+                background: #888;
+            }
+
+            ::-webkit-scrollbar-button {
+                display: none;
+                width: 0;
+                height: 0;
+            }
+
+            ::-webkit-scrollbar-corner {
+                background: transparent;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="con">
+            <pre id="msg"></pre>
+            <div id="btns"></div>
+        </div>
+        <script>
+            function measureHeight() {
+                return Math.ceil(document.body.scrollHeight);
+            }
+
+            const eMsg = document.querySelector("#msg");
+            const eBtns = document.querySelector("#btns");
+
+            window.msgbox.setup(({ title, message, buttons, defaultId }) => {
+                document.title = title;
+                eMsg.textContent = message;
+                eBtns.innerHTML = "";
+
+                buttons.forEach((label, i) => {
+                    const btn = document.createElement("button");
+                    btn.textContent = label;
+                    btn.classList = "btn";
+                    if (i === defaultId) btn.classList.add("def");
+                    btn.onclick = () => window.msgbox.respond(i);
+                    eBtns.appendChild(btn);
+                });
+
+                window.msgbox.resize(measureHeight());
+            });
+        </script>
+    </body>
+</html>

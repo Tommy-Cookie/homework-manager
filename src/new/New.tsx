@@ -77,10 +77,10 @@ export default function New({ edit, serial: s }: NewProps) {
 
         if (result === 1)
             await window.api.messageBox({
-                type: "error",
                 title: t("new.dupMessage.title"),
                 message: t("new.dupMessage.message"),
-                buttons: [t("new.dupMessage.okay")]
+                buttons: [t("new.dupMessage.okay")],
+                defaultId: 0
             });
 
         if (result === 0) await window.api.destoryWindow();
