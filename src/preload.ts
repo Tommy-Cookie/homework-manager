@@ -23,5 +23,6 @@ contextBridge.exposeInMainWorld("api", {
     attachCloseMessage: (options: MessageBoxOptions, closeId: number) =>
         ipcRenderer.invoke("window:attach-close-opt", options, closeId),
     messageBox: (options: MessageBoxOptions) =>
-        ipcRenderer.invoke("window:message", options)
+        ipcRenderer.invoke("window:message", options),
+    setPop: () => ipcRenderer.invoke("window:setpop")
 });

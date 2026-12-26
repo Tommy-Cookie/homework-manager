@@ -44,21 +44,22 @@ export default function Content({
         setNumItems(lines);
     }, [content]);
 
+    const setCon = (v: (prev: EditDataContent) => EditDataContent) => {
+        setContent(v);
+        window.api.setPop();
+    };
+
     const remove = (id: number) =>
-        setContent((prev) => prev.filter((c) => c.id !== id));
+        setCon((prev) => prev.filter((c) => c.id !== id));
 
     const changeName = (id: number, name: string) =>
-        setContent((prev) =>
-            prev.map((c) => (c.id === id ? { ...c, name } : c))
-        );
+        setCon((prev) => prev.map((c) => (c.id === id ? { ...c, name } : c)));
 
     const changeText = (id: number, text: string) =>
-        setContent((prev) =>
-            prev.map((c) => (c.id === id ? { ...c, text } : c))
-        );
+        setCon((prev) => prev.map((c) => (c.id === id ? { ...c, text } : c)));
 
     const move = (id: number, direction: -1 | 1) =>
-        setContent((prev) => {
+        setCon((prev) => {
             const index = prev.findIndex((c) => c.id === id);
             const target = index + direction;
             if (index < 0 || target < 0 || target >= prev.length) return prev;

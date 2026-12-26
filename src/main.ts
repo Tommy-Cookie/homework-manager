@@ -98,7 +98,12 @@ function openWindow(
     });
 
     windows.set(id, win);
-    win.on("closed", () => windows.delete(id));
+    const webId = win.webContents.id;
+    win.on("closed", () => {
+        shouldPopup.delete(webId);
+        attached.delete(webId);
+        windows.delete(id);
+    });
 
     const query: Record<string, string> = { win: key };
     for (const [k, v] of Object.entries(params ?? {})) {
@@ -151,6 +156,9 @@ app.on("window-all-closed", () => {
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and import them here.
 
+const shouldPopup: Set<number> = new Set();
+const attached: Set<number> = new Set();
+
 ipcMain.handle("data:list", () => listEntries());
 ipcMain.handle("data:read", (_, serial: string) => readData(serial));
 ipcMain.handle("data:write", (_, content: DataEntry, override: boolean) =>
@@ -164,21 +172,34 @@ ipcMain.handle(
         openWindow(id, params)
 );
 ipcMain.handle("window:destory", (e) => {
-    BrowserWindow.fromWebContents(e.sender)?.destroy();
+    const win = BrowserWindow.fromWebContents(e.sender)!;
+    win.destroy();
 });
 ipcMain.handle(
     "window:attach-close-opt",
     (e, options: MessageBoxOptions, closeId: number) => {
         const win = BrowserWindow.fromWebContents(e.sender)!;
+
+        if (attached.has(win.webContents.id)) return;
+        attached.add(win.webContents.id);
+
         BrowserWindow.fromWebContents(e.sender)?.on("close", async (e) => {
+            if (!shouldPopup.has(win.webContents.id)) return;
+
             e.preventDefault();
 
             const { response } = await dialog.showMessageBox(win, options);
-            if (response === closeId) win.destroy();
+            if (response === closeId) {
+                win.destroy();
+            }
         });
     }
 );
 ipcMain.handle("window:message", async (e, options: MessageBoxOptions) => {
     const win = BrowserWindow.fromWebContents(e.sender);
     return await dialog.showMessageBox(win!, options);
+});
+ipcMain.handle("window:setpop", (e) => {
+    const win = BrowserWindow.fromWebContents(e.sender)!;
+    shouldPopup.add(win.webContents.id);
 });

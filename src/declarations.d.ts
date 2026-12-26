@@ -27,6 +27,7 @@ declare global {
             messageBox: (
                 options: MessageBoxOptions
             ) => Promise<MessageBoxReturnValue>;
+            setPop: () => Promise<void>;
         };
     }
 }

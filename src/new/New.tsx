@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AppContent, AppToolbar, BlueButton, Button } from "../MyUi";
 import "./new.css";
 import useT from "../locale/context";
@@ -14,9 +14,14 @@ function formatLocalDate(d: Date): string {
     return `${year}-${month}-${day}`;
 }
 
-export default function New() {
+interface NewProps {
+    edit: boolean;
+    serial?: string;
+}
+
+export default function New({ edit, serial: s }: NewProps) {
     const t = useT();
-    const [date, _] = useState(() => formatLocalDate(new Date()));
+    const [date, setDate] = useState(t("new.loading"));
     const [serial, setSerial] = useState("");
     const [content, setContent] = useState<EditDataContent>([]);
     const [numItems, setNumItems] = useState(0);
@@ -24,10 +29,30 @@ export default function New() {
     const [dupDate, setDupDate] = useState(false);
 
     useEffect(() => {
-        (async () => {
-            setSerial(await window.api.newSerial());
-            setDupDate(await window.api.isDateExists(date));
-        })();
+        if (!edit)
+            (async () => {
+                setDate(formatLocalDate(new Date()));
+                setSerial(await window.api.newSerial());
+                setDupDate(await window.api.isDateExists(date));
+            })();
+        else
+            (async () => {
+                setSerial(s!);
+
+                const content = await window.api.readData(s!);
+                if (!content) return;
+                setDate(content.date);
+
+                const e: EditDataContent = [];
+                let i = 0;
+                for (const c of content.content) {
+                    e.push({ name: c.name, id: i, text: c.list.join("\n") });
+                    i++;
+                }
+
+                setContent(e);
+                setId(i);
+            })();
     }, []);
 
     function add() {
@@ -47,7 +72,7 @@ export default function New() {
         }
         const data: DataEntry = { date, serial, numItems, content: con };
         // console.dir(data, { depth: null });
-        const result = await window.api.writeData(data, false);
+        const result = await window.api.writeData(data, edit);
         console.log(result);
 
         if (result === 1)

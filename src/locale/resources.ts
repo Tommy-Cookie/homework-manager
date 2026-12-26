@@ -44,6 +44,7 @@ interface Entry {
             okay: string;
         };
         dupDate: string;
+        loading: string;
     };
 }
 
@@ -93,7 +94,8 @@ export const resources = {
                 message: "Cannot create 2 homeworks with a duplicated date",
                 okay: "Okay"
             },
-            dupDate: "Duplicated Date!"
+            dupDate: "Duplicated Date!",
+            loading: "Loading"
         }
     },
     zh: {
@@ -141,7 +143,8 @@ export const resources = {
                 message: "不能创建两个拥有相同日期的作业",
                 okay: "好的"
             },
-            dupDate: "重复的日期!"
+            dupDate: "重复的日期!",
+            loading: "Loading"
         }
     }
 } as const satisfies Record<string, Entry>;

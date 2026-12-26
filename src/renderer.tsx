@@ -35,7 +35,10 @@ function Root() {
             const serial = params.get("serial") || "";
             return <Open serial={serial} />;
         case "new":
-            return <New />;
+            return <New edit={false} />;
+        case "edit":
+            const serial2 = params.get("serial") || "";
+            return <New edit={true} serial={serial2} />;
         default:
             return <></>;
     }

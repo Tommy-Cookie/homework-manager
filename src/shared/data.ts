@@ -80,8 +80,7 @@ export async function readData(serial: string): Promise<DataEntry | null> {
     if (!raw) return null;
     if (raw.version !== dataFileVersion) return null;
 
-    let count = 0;
-    for (const v of Object.values(raw.entries)) count += v.list.length;
+    const count = raw.entries.reduce((acc, curr) => acc + curr.list.length, 0);
 
     const result: DataEntry = {
         date: raw.date,
