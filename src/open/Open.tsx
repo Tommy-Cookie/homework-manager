@@ -33,6 +33,7 @@ export default function Open({ serial }: OpenProps) {
                     onZoomIn={zoomIn}
                     onZoomOut={zoomOut}
                     onZoomReset={zoomReset}
+                    serial={serial}
                 />
             </AppToolbar>
             <div className="margin-left-container">
@@ -54,6 +55,7 @@ interface ToolBarProps {
     onZoomIn: () => void;
     onZoomOut: () => void;
     onZoomReset: () => void;
+    serial: string;
 }
 
 function ToolBar({
@@ -61,7 +63,8 @@ function ToolBar({
     numItems,
     onZoomIn,
     onZoomOut,
-    onZoomReset
+    onZoomReset,
+    serial
 }: ToolBarProps) {
     const t = useT();
 
@@ -73,7 +76,9 @@ function ToolBar({
                     {t("open.items", { c: numItems })}
                 </span>
                 <div className="extend" />
-                <BlueButton label={t("open.edit")}>
+                <BlueButton
+                    label={t("open.edit")}
+                    onClick={() => window.api.openWindow("edit", { serial })}>
                     <EditIcon />
                 </BlueButton>
                 <Button label={t("open.zoomIn")} onClick={onZoomIn}>
