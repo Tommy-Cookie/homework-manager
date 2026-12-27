@@ -6,6 +6,7 @@ interface MessageBox {
     resolve: ((index: number) => void) | null;
 }
 
+const iconPath = join(process.resourcesPath, "ques.ico");
 const boxes: Map<number, MessageBox> = new Map();
 
 export function createMessageBoxFor(parent: BrowserWindow): MessageBox {
@@ -19,6 +20,7 @@ export function createMessageBoxFor(parent: BrowserWindow): MessageBox {
         maximizable: false,
         modal: true,
         parent,
+        icon: iconPath,
         webPreferences: {
             preload: join(__dirname, "msgbox-preload.cjs"),
             contextIsolation: true,

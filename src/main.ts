@@ -1,11 +1,4 @@
-import {
-    app,
-    BrowserWindow,
-    dialog,
-    ipcMain,
-    Menu,
-    MessageBoxOptions
-} from "electron";
+import { app, BrowserWindow, ipcMain, Menu } from "electron";
 import path from "node:path";
 import started from "electron-squirrel-startup";
 import {
@@ -29,11 +22,14 @@ if (started) {
     app.quit();
 }
 
+const iconPath = path.join(process.resourcesPath, "icon.ico");
+
 const createWindow = () => {
     // Create the browser window.
     const mainWindow = new BrowserWindow({
         width: 500,
         height: 600,
+        icon: iconPath,
         webPreferences: {
             preload: path.join(__dirname, "preload.cjs"),
             nodeIntegration: false,
@@ -94,6 +90,7 @@ function openWindow(
     const win = new BrowserWindow({
         width: options.width ?? 500,
         height: options.height ?? 600,
+        icon: iconPath,
         webPreferences: {
             preload: path.join(__dirname, "preload.cjs"),
             nodeIntegration: false,
