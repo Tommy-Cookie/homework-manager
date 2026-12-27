@@ -35,7 +35,7 @@ export default function Open({ serial }: OpenProps) {
                     onZoomReset={zoomReset}
                 />
             </AppToolbar>
-            <div className="margin-left-container open-margin-right">
+            <div className="margin-left-container">
                 <div style={{ zoom: zoom / 100 }}>
                     <List
                         serial={serial}

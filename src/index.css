@@ -61,6 +61,7 @@ body {
 
 .margin-left-container {
     margin-left: 16px;
+    margin-right: 16px;
 }
 
 textarea {
@@ -79,16 +80,16 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #ccc;
+    background-color: #ccc;
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #bbb;
+    background-color: #bbb;
 }
 
 ::-webkit-scrollbar-thumb:active {
-    background: #aaa;
+    background-color: #aaa;
 }
 
 ::-webkit-scrollbar-button {
