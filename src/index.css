@@ -79,16 +79,16 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #aaa;
+    background: #ccc;
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #999;
+    background: #bbb;
 }
 
 ::-webkit-scrollbar-thumb:active {
-    background: #888;
+    background: #aaa;
 }
 
 ::-webkit-scrollbar-button {
