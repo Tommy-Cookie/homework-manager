@@ -49,6 +49,11 @@ interface Entry {
             message: string;
             okay: string;
         };
+        sensMessage: {
+            title: string;
+            message: string;
+            okay: string;
+        };
         dupDate: string;
     };
 }
@@ -106,6 +111,11 @@ export const resources = {
                 message: "Cannot create 2 homeworks with a duplicated date",
                 okay: "Okay"
             },
+            sensMessage: {
+                title: "Sensitive Word",
+                message: "Sensitive word detected.\nPlease correct then retry",
+                okay: "Okay"
+            },
             dupDate: "Duplicated Date!"
         }
     },
@@ -160,10 +170,21 @@ export const resources = {
                 message: "不能创建两个拥有相同日期的作业",
                 okay: "好的"
             },
+            sensMessage: {
+                title: "敏感词汇",
+                message: "检测到敏感词汇。\n请修正后重试。",
+                okay: "好的"
+            },
             dupDate: "重复的日期!"
         }
     }
 } as const satisfies Record<string, Entry>;
+
+export const sensitiveWords = [
+    /自\s*然/g,
+    /\bnature\b/gi,
+    /\bnatural\b/gi
+] as const;
 
 export type Locale = keyof typeof resources;
 
@@ -176,3 +197,10 @@ type Path<T, Prefix extends string = ""> = T extends object
     : never;
 
 export type Key = Path<Entry>;
+
+export function testSensitive(str: string): boolean {
+    return sensitiveWords.reduce(
+        (acc, curr) => (acc ? acc : curr.test(str)),
+        false
+    );
+}

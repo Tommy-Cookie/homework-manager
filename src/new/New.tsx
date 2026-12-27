@@ -82,6 +82,14 @@ export default function New({ edit, serial: s }: NewProps) {
                 defaultId: 0
             });
 
+        if (result === 2)
+            await window.api.messageBox({
+                title: t("new.sensMessage.title"),
+                message: t("new.sensMessage.message"),
+                buttons: [t("new.sensMessage.okay")],
+                defaultId: 0
+            });
+
         if (result === 0) await window.api.destoryWindow();
     }
 

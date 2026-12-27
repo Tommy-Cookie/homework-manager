@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { access, mkdir, rm } from "node:fs/promises";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { testSensitive } from "../locale/resources";
 
 interface SerialEntry {
     serial: string;
@@ -109,6 +110,17 @@ export async function writeData(
     if (serialFile === null) return -1;
 
     if (!override && data.date in serialFile) return 1;
+
+    let sensitive = false;
+    for (const e of data.content) {
+        sensitive ||= testSensitive(e.name);
+        sensitive ||= e.list.reduce(
+            (acc, curr) => (acc ? acc : testSensitive(curr)),
+            false
+        );
+    }
+
+    if (sensitive) return 2;
 
     await writeFile(
         join(dataDir, `${data.serial}.json`),
