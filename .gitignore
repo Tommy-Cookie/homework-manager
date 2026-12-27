@@ -150,3 +150,9 @@ out/
 
 # Test files
 /data
+**/test
+
+# Python env, cache and build files
+**/.venv
+**/__pycache__
+**/pybuild
