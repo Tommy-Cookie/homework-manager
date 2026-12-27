@@ -39,6 +39,8 @@ function Root() {
         case "edit":
             const serial2 = params.get("serial") || "";
             return <New edit={true} serial={serial2} />;
+        case "settings":
+            return <center>wip</center>;
         default:
             return <></>;
     }
