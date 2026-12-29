@@ -180,11 +180,7 @@ export const resources = {
     }
 } as const satisfies Record<string, Entry>;
 
-export const sensitiveWords = [
-    /自\s*然/g,
-    /\bnature\b/gi,
-    /\bnatural\b/gi
-] as const;
+export const sensitiveWords: RegExp[] = [] as const;
 
 export type Locale = keyof typeof resources;
 
