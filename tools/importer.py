@@ -104,6 +104,10 @@ def parse_directory(year: int, path: Path):
     write_serial(serial)
 
 def main():
+    if is_app_running():
+        print("please close the app before doing imports")
+        return
+
     year = int(input("year: "))
     dir = Path(input("source: ")).resolve()
     parse_directory(year, dir)

@@ -29,6 +29,7 @@ declare global {
             messageBox: (config: MessageBoxConfig) => Promise<number>;
             prewarmMessageBox: () => Promise<void>;
             setPop: () => Promise<void>;
+            getVersion: () => Promise<string>;
         };
     }
 }

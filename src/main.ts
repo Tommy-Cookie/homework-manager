@@ -211,3 +211,4 @@ ipcMain.on("window:prewarm", (e) => {
     const win = BrowserWindow.fromWebContents(e.sender)!;
     prewarmMessageBox(win);
 });
+ipcMain.handle("window:version", (_) => app.getVersion());

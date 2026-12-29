@@ -46,7 +46,7 @@ def find_new_version():
         if v > best:
             best = v
 
-    if best == (0, 0, 0) or into_tuple(ver) > best:
+    if best == (0, 0, 0) or into_tuple(ver) >= best:
         best = ()
     return into_str(best)
 
@@ -74,6 +74,7 @@ def main():
 
     if is_app_running():
         print("please close the app before doing an update!")
+        return
 
     version = find_new_version()
     if len(version) == 0:

@@ -27,5 +27,6 @@ contextBridge.exposeInMainWorld("api", {
     messageBox: (config: MessageBoxConfig) =>
         ipcRenderer.invoke("window:message", config),
     prewarmMessageBox: () => ipcRenderer.send("window:prewarm"),
-    setPop: () => ipcRenderer.send("window:setpop")
+    setPop: () => ipcRenderer.send("window:setpop"),
+    getVersion: () => ipcRenderer.invoke("window:version")
 });

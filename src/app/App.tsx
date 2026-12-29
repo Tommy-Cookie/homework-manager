@@ -5,7 +5,7 @@ import Cards from "./Cards";
 import NewIcon from "../icons/new.svg?react";
 import SearchIcon from "../icons/search.svg?react";
 import SettingsIcon from "../icons/gear.svg?react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function App() {
     const [query, setQuery] = useState("");
@@ -26,11 +26,19 @@ interface ToolBarProps {
 function ToolBar({ onSearch }: ToolBarProps) {
     const t = useT();
     const [input, setInput] = useState("");
+    const [version, setVersion] = useState("");
+
+    useEffect(() => {
+        (async () => {
+            setVersion(await window.api.getVersion());
+        })();
+    }, []);
 
     const submit = () => onSearch(input.trim());
 
     return (
         <div className="flex-container">
+            <span className="card-version">v{version}</span>
             <div className="extend" />
             <input
                 className="my-input extend"
